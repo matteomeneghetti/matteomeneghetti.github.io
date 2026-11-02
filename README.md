@@ -1,4 +1,4 @@
-# meneghetti.cv
+# meneghetti.dev
 
 Personal site of Matteo Meneghetti: landing page, CV, projects and technical notes.
 Built with [Astro](https://astro.build) and deployed to GitHub Pages.

@@ -6,7 +6,7 @@
     "image": "",
     "email": "matteo@meneghetti.dev",
     "phone": "",
-    "url": "https://meneghetti.cv",
+    "url": "https://meneghetti.dev",
     "summary": "Software engineer and technical lead with 7+ years designing real-time firmware, industrial protocol stacks, and control systems across robotics, industrial automation, and biotech. Now leading a cross-functional team, owning roadmap and KPIs, while staying hands-on with the architecture. Product-minded, ships fast and iterates on user feedback.",
     "location": {
       "address": "",
@@ -174,7 +174,7 @@
   ],
   "meta": {
     "theme": "macchiato",
-    "canonical": "https://meneghetti.cv/resume.json",
+    "canonical": "https://meneghetti.dev/resume.json",
     "version": "1.0.0"
   }
 }

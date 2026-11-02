@@ -4,7 +4,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://meneghetti.cv',
+  site: 'https://meneghetti.dev',
   trailingSlash: 'ignore',
   integrations: [
     mdx(),
