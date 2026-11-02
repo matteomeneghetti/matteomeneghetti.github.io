@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Matteo Meneghetti",
-    "label": "Software Engineer & Roboticist",
+    "label": "Software Engineer · Embedded, Hardware & Deep Tech",
     "image": "",
     "email": "matteo@meneghetti.dev",
     "phone": "",
@@ -31,13 +31,13 @@
   "work": [
     {
       "name": "Arsenale Bioyards",
-      "position": "Project Manager",
+      "position": "Tech Lead",
       "url": "",
       "startDate": "2026-01",
       "endDate": "",
-      "summary": "Leading a cross-functional team across engineering, analytical chemistry, and microbiology. Owning roadmap, KPIs and cross-discipline coordination",
+      "summary": "Leading a cross-functional engineering team (mechanical, electrical and firmware/software) owning roadmap and cross-discipline coordination",
       "highlights": [
-        "Supervised the mechanical, electronic and software development of the Piccolo bioreactor platform, bringing a working MVP to completion in 6 months",
+        "Supervised the mechanical, electronic and software development of the Piccolo bioreactor platform, bringing a working MVP to completion in 7 months",
         "Own the product roadmap, translating platform goals into engineering priorities and shippable milestones",
         "Retain technical ownership of the embedded and software architecture through the transition into the leadership role"
       ]
@@ -47,7 +47,7 @@
       "position": "Embedded Software Architect",
       "url": "",
       "startDate": "2024-11",
-      "endDate": "2025-12",
+      "endDate": "",
       "summary": "Designed and built the full embedded and software stack for a next-generation bioreactor platform, from real-time firmware and industrial communication protocols to the operator-facing control interface.",
       "highlights": [
         "Architected Piccolo OS, the platform's control interface for real-time process monitoring and trend visualization",
