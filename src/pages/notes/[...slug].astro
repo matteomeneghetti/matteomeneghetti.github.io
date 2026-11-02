@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Tags from '../../components/Tags.astro';
+import { getNotes } from '../../lib/content';
+import { formatDate, readingTime } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const { title, description, pubDate, updatedDate, tags, draft } = note.data;
+---
+
+<Base title={title} description={description} type="article">
+  <article class="container post">
+    <header>
+      <a href="/notes" class="back mono">← Notes</a>
+      <h1>{title}</h1>
+      <p class="meta mono muted">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && <> · updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></>}
+        · {readingTime(note.body ?? '')}
+        {draft && <span class="draft"> · draft</span>}
+      </p>
+      <Tags tags={tags} link />
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post { padding-top: var(--space-7); }
+  header { max-width: var(--measure); margin-bottom: var(--space-6); padding-bottom: var(--space-5); border-bottom: 1px solid var(--border); }
+  .back { display: inline-block; font-size: 0.85rem; text-decoration: none; color: var(--muted); margin-bottom: var(--space-4); }
+  .back:hover { color: var(--accent); }
+  h1 { font-size: clamp(1.8rem, 3vw + 1rem, 2.5rem); }
+  .meta { font-size: 0.82rem; }
+  .draft { color: var(--accent); }
+</style>

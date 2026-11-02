@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Tags from './Tags.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, summary, period, org, tags, cover, coverAlt, draft } = project.data;
+---
+
+<article class="card">
+  {cover && <Image src={cover} alt={coverAlt ?? ''} width={720} class="cover" />}
+  <div class="body">
+    <p class="meta mono muted">
+      {period}{org && <> · {org}</>}{draft && <span class="draft"> · draft</span>}
+    </p>
+    <h3>
+      <a href={`/projects/${project.id}`} class="stretched">{title}</a>
+    </h3>
+    <p class="summary">{summary}</p>
+    <div class="foot">
+      <Tags tags={tags.slice(0, 4)} />
+      <span class="go" aria-hidden="true"><Icon name="arrow" size={16} /></span>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 2px);
+    overflow: hidden;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .card:hover { border-color: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .card:hover { transform: translateY(-2px); }
+  }
+  .cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--border); }
+  .body { display: flex; flex-direction: column; flex: 1; padding: var(--space-5); }
+  .meta { margin: 0 0 var(--space-2); }
+  .draft { color: var(--accent); }
+  h3 { margin-bottom: var(--space-2); }
+  h3 a { text-decoration: none; }
+  .stretched::after { content: ''; position: absolute; inset: 0; }
+  .summary { color: var(--muted); font-size: 0.95rem; flex: 1; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .go { color: var(--muted); }
+  .card:hover .go { color: var(--accent); }
+</style>

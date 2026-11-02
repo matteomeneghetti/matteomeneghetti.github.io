@@ -1,0 +1,207 @@
+---
+import Base from '../../layouts/Base.astro';
+import Section from './Section.astro';
+import Entry from './Entry.astro';
+import Icon from '../Icon.astro';
+import { resume, formatRange } from '../../lib/site';
+
+/** Shared CV page. The Experience section is provided by the page via the "experience" slot. */
+
+const { basics, education, skills, languages, publications } = resume;
+const interests = resume.interests as { name: string; keywords?: string[] }[];
+const location = [basics.location.city, basics.location.countryCode].filter(Boolean).join(', ');
+const site = basics.url.replace(/^https?:\/\//, '');
+// "Title · Focus": the title stays prominent, the focus reads as context.
+const [title, ...rest] = basics.label.split(' · ');
+const focus = rest.join(' · ');
+---
+
+<Base title="CV" description={`Curriculum vitae of ${basics.name}: ${basics.label}.`}>
+  <div class="container cv">
+    <header class="cv-head">
+      <div>
+        <p class="eyebrow">Curriculum vitae</p>
+        <h1>{basics.name}</h1>
+        <p class="label">
+          <span class="title">{title}</span>{focus && <span class="focus"> · {focus}</span>}
+        </p>
+      </div>
+      <div class="side">
+        <ul class="contact mono">
+          {location && <li><Icon name="pin" size={15} />{location}</li>}
+          {basics.email && <li><Icon name="mail" size={15} /><a href={`mailto:${basics.email}`}>{basics.email}</a></li>}
+          {
+            basics.profiles.map((p) => (
+              <li>
+                <Icon name={p.network.toLowerCase() === 'github' ? 'github' : 'linkedin'} size={15} />
+                <a href={p.url}>{p.url.replace(/^https?:\/\/(www\.)?/, '')}</a>
+              </li>
+            ))
+          }
+          <li class="print-only"><Icon name="external" size={15} /><a href={basics.url}>{site}</a></li>
+        </ul>
+        <button type="button" class="print-btn" onclick="window.print()">
+          <Icon name="download" size={16} /> Save as PDF
+        </button>
+      </div>
+    </header>
+
+    <Section title="Profile">
+      <p class="summary">{basics.summary}</p>
+    </Section>
+
+    <Section title="Experience">
+      <slot name="experience" />
+    </Section>
+
+    <Section title="Skills">
+      <dl class="skills">
+        {
+          skills.map((s) => (
+            <div>
+              <dt>{s.name}</dt>
+              <dd>{s.keywords.join(' · ')}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </Section>
+
+    <Section title="Education">
+      {
+        education.map((e) => (
+          <Entry
+            title={[e.studyType, e.area].filter(Boolean).join(' in ')}
+            subtitle={e.institution}
+            url={e.url || undefined}
+            when={formatRange(e.startDate, e.endDate)}
+            summary={e.score ? `Score: ${e.score}` : undefined}
+            highlights={e.courses}
+          />
+        ))
+      }
+    </Section>
+
+    {
+      publications.length > 0 && (
+        <Section title="Publications">
+          <ol class="pubs">
+            {publications.map((p) => (
+              <li>
+                <span class="pub-title">{p.url ? <a href={p.url}>{p.name}</a> : p.name}</span>
+                <span class="muted">{p.summary}</span>
+                <span class="mono muted">
+                  {p.publisher}, {p.releaseDate}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )
+    }
+
+    <Section title="Languages">
+      <dl class="skills">
+        {
+          languages.map((l) => (
+            <div>
+              <dt>{l.language}</dt>
+              <dd>{l.fluency}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </Section>
+
+    {
+      interests.length > 0 && (
+        <Section title="Interests">
+          <dl class="skills">
+            {interests.map((i) => (
+              <div>
+                <dt>{i.name}</dt>
+                <dd>{i.keywords?.join(' · ')}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .cv { max-width: 64rem; padding-top: var(--space-7); }
+  .cv-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+    padding-bottom: var(--space-6);
+  }
+  h1 { margin-bottom: var(--space-1); }
+  .label { font-size: 1.15rem; margin: 0; }
+  .title { color: var(--text); font-weight: 550; }
+  .focus { color: var(--muted); }
+  .side { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+  .contact { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); font-size: 0.82rem; }
+  .contact li { display: flex; align-items: center; gap: var(--space-2); }
+  .contact :global(svg) { color: var(--muted); flex: none; }
+  .contact a { text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+  .print-only { display: none !important; }
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font: inherit;
+    font-size: 0.9rem;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .print-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .summary { margin: 0; font-size: 1.05rem; max-width: var(--measure); }
+
+  .skills { display: grid; gap: var(--space-3); margin: 0; }
+  .skills div { display: grid; grid-template-columns: 14rem 1fr; gap: var(--space-4); }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: var(--muted); }
+
+  .pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  .pubs li { display: grid; gap: 0.1rem; break-inside: avoid; }
+  .pub-title { font-weight: 600; }
+  .pubs .mono { font-size: 0.78rem; }
+
+  @media (max-width: 40rem) {
+    .skills div { grid-template-columns: 1fr; gap: 0; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 14mm 14mm 12mm; }
+    :global(:root) {
+      --bg: #fff; --surface: #fff; --text: #111; --muted: #444; --border: #ddd; --accent: #b91c1c;
+      color-scheme: light;
+    }
+    :global(.site-header), :global(.site-footer), :global(.skip-link), .print-btn { display: none !important; }
+    :global(body) { font-size: 9.5pt; line-height: 1.45; }
+    :global(.site-footer) { margin: 0; }
+    .print-only { display: flex !important; }
+    .cv { padding: 0; max-width: none; }
+    .cv-head { padding-bottom: 0.5rem; align-items: flex-start; }
+    h1 { font-size: 22pt; }
+    .label { font-size: 11pt; }
+    .contact { font-size: 8pt; }
+    .summary { font-size: 9.5pt; max-width: none; }
+    .skills { gap: 0.2rem; }
+    .skills div { grid-template-columns: 11rem 1fr; }
+    .pubs { gap: 0.35rem; }
+    .pubs li { font-size: 8.5pt; line-height: 1.35; }
+    a { text-decoration: none; }
+  }
+</style>

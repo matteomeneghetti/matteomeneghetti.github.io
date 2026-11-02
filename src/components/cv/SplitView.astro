@@ -1,0 +1,192 @@
+---
+/**
+ * Experience as master–detail: a vertical timeline on the left (newest first,
+ * roles grouped by company), the selected role on the right.
+ * Selection is CSS-only: one hidden radio per role, so no JavaScript is needed
+ * and arrow keys move between roles.
+ */
+import RoleDetails from './RoleDetails.astro';
+import { getRoles, defaultIndex, selectionCss, type Role } from './roles';
+
+const P = 'xp';
+const roles = getRoles(); // oldest first
+const selected = defaultIndex(roles);
+
+// Group by company, newest company first; roles inside newest first.
+const groups: { company: string; url?: string; roles: Role[] }[] = [];
+for (const r of [...roles].reverse()) {
+  const g = groups.find((x) => x.company === r.company);
+  if (g) g.roles.push(r);
+  else groups.push({ company: r.company, url: r.url, roles: [r] });
+}
+const n = groups.length;
+const companies = groups.map((g, k) => {
+  const start = g.roles.map((r) => r.start).sort()[0];
+  const ongoing = g.roles.some((r) => r.ongoing);
+  const end = ongoing ? 'now' : g.roles.map((r) => r.end!).sort().at(-1)!.slice(0, 4);
+  return {
+    ...g,
+    ongoing,
+    years: `${start.slice(0, 4)} – ${end}`,
+    // 1 = newest (accent) … 0 = oldest (neutral)
+    t: n > 1 ? 1 - k / (n - 1) : 1,
+  };
+});
+// Radio order = visual order (top to bottom), so arrow keys follow the list.
+const visualOrder = companies.flatMap((c) => c.roles);
+---
+
+<div class="xp">
+  <style set:html={selectionCss(P, roles.length)}></style>
+  {
+    visualOrder.map((r) => (
+      <input
+        type="radio"
+        name={P}
+        id={`${P}-${r.i}`}
+        class="sr-only"
+        checked={r.i === selected}
+        aria-label={`${r.position} at ${r.company}, ${r.range}`}
+      />
+    ))
+  }
+
+  <div class="views">
+    <ol class="list">
+      {
+        companies.map((c) => (
+          <li class:list={['company', { current: c.ongoing }]} style={`--t:${c.t}`}>
+            <span class="node" aria-hidden="true" />
+            <p class="company-head">
+              <span class="co mono">{c.url ? <a href={c.url}>{c.company}</a> : c.company}</span>
+              <span class="yrs mono">{c.years}</span>
+            </p>
+            <ol class="roles">
+              {c.roles.map((r) => (
+                <li>
+                  <label for={`${P}-${r.i}`} class={`item ${P}-item-${r.i}`}>
+                    <span class="pos">{r.position}</span>
+                    <span class="when mono">{r.start.slice(0, 4)}</span>
+                  </label>
+                </li>
+              ))}
+            </ol>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="panels">
+      {visualOrder.map((r) => <RoleDetails role={r} class={`panel ${P}-panel-${r.i}`} />)}
+    </div>
+  </div>
+</div>
+
+<style>
+  .views {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  /* ---- timeline list ---- */
+  .list {
+    --x: 0.5rem; /* rail position */
+    --indent: 1.75rem;
+    position: sticky;
+    top: 5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 var(--indent);
+    display: grid;
+    gap: var(--space-5);
+  }
+  .list::before {
+    content: '';
+    position: absolute;
+    left: var(--x);
+    top: 0.55rem;
+    bottom: 0.4rem;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, var(--accent), color-mix(in srgb, var(--accent) 25%, var(--border)) 60%, var(--border));
+    border-radius: 2px;
+  }
+
+  .company { position: relative; }
+  .node {
+    position: absolute;
+    left: calc(var(--x) - var(--indent));
+    top: 0.55rem;
+    width: 0.95rem;
+    height: 0.95rem;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid color-mix(in srgb, var(--accent) calc(var(--t) * 100%), var(--muted));
+  }
+  .current .node {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  .company-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-1);
+  }
+  .co {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: color-mix(in srgb, var(--accent) calc(var(--t) * 100%), var(--muted));
+  }
+  .co a { color: inherit; text-decoration: none; }
+  .yrs { font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
+
+  .roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .item {
+    --sel: var(--selected, 0);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    margin-left: calc(-1 * var(--space-3));
+    border-radius: var(--radius);
+    cursor: pointer;
+    background: color-mix(in srgb, var(--accent) calc(var(--sel) * 9%), transparent);
+  }
+  .item:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  .pos {
+    font-size: 0.95rem;
+    font-weight: calc(500 + var(--sel) * 150);
+    color: color-mix(in srgb, var(--accent) calc(var(--sel) * 100%), var(--text));
+  }
+  .when { font-size: 0.72rem; color: var(--muted); }
+
+  /* ---- detail ---- */
+  .panels {
+    padding-left: var(--space-6);
+    border-left: 1px solid var(--border);
+  }
+  .panels :global(.panel) { display: none; }
+
+  @media (max-width: 48rem) {
+    .views { grid-template-columns: 1fr; gap: var(--space-5); }
+    .list { position: relative; top: 0; }
+    .panels { padding: var(--space-5) 0 0; border-left: 0; border-top: 1px solid var(--border); }
+  }
+
+  @media print {
+    .list { display: none; }
+    .views { display: block; }
+    .panels { padding: 0; border: 0; display: grid; gap: 0.6rem; }
+    .panels :global(.panel) { display: block !important; }
+  }
+</style>

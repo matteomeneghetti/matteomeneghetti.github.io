@@ -1,0 +1,52 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  url?: string;
+  when?: string;
+  summary?: string;
+  highlights?: string[];
+}
+const { title, subtitle, url, when, summary, highlights = [] } = Astro.props;
+---
+
+<article class="entry">
+  <header>
+    <div>
+      <h3>{url ? <a href={url}>{title}</a> : title}</h3>
+      {subtitle && <p class="subtitle">{subtitle}</p>}
+    </div>
+    {when && <p class="when mono muted">{when}</p>}
+  </header>
+  {summary && <p class="summary">{summary}</p>}
+  {
+    highlights.length > 0 && (
+      <ul>
+        {highlights.map((h) => (
+          <li>{h}</li>
+        ))}
+      </ul>
+    )
+  }
+  <slot />
+</article>
+
+<style>
+  .entry { break-inside: avoid; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+  h3 { margin: 0; font-size: 1.05rem; }
+  .subtitle { margin: 0.1rem 0 0; color: var(--muted); }
+  .when { margin: 0; white-space: nowrap; }
+  .summary { margin: var(--space-2) 0 0; }
+  ul { margin: var(--space-2) 0 0; padding-left: 1.1rem; }
+  li { margin-top: var(--space-1); }
+  li::marker { color: var(--accent); }
+  @media (max-width: 40rem) {
+    header { flex-direction: column; gap: var(--space-1); }
+  }
+  @media print {
+    h3 { font-size: 10.5pt; }
+    .summary, li { font-size: 9.5pt; line-height: 1.4; }
+    li { margin-top: 0.1rem; }
+  }
+</style>

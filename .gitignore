@@ -1,2 +1,4 @@
 node_modules/
-public/
+dist/
+.astro/
+.DS_Store

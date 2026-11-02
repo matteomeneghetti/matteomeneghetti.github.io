@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Not found">
+  <div class="container nf">
+    <p class="eyebrow">Error 404</p>
+    <h1>Nothing on this address.</h1>
+    <p class="muted mono">HardFault_Handler: the page you were looking for isn't mapped.</p>
+    <p><a href="/">← Back to the homepage</a></p>
+  </div>
+</Base>
+
+<style>
+  .nf { padding-block: var(--space-8); }
+</style>

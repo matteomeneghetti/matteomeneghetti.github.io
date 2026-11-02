@@ -1,0 +1,61 @@
+---
+import type { Role } from './roles';
+
+interface Props {
+  role: Role;
+  class?: string;
+}
+const { role: r, class: className } = Astro.props;
+---
+
+<article class:list={['role-details', className]}>
+  <header>
+    <p class="where mono">
+      {r.url ? <a href={r.url}>{r.company}</a> : r.company}
+    </p>
+    <h3>{r.position}</h3>
+    <p class="when mono muted">
+      {r.range} · {r.duration}
+      {r.ongoing && <span class="live"> · current</span>}
+    </p>
+  </header>
+  {r.summary && <p class="summary">{r.summary}</p>}
+  {
+    r.highlights.length > 0 && (
+      <ul>
+        {r.highlights.map((h) => (
+          <li>{h}</li>
+        ))}
+      </ul>
+    )
+  }
+</article>
+
+<style>
+  .role-details { break-inside: avoid; }
+  .where {
+    margin: 0 0 var(--space-1);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .where a { text-decoration: none; }
+  h3 { margin: 0; font-size: 1.3rem; }
+  .when { margin: var(--space-1) 0 0; font-size: 0.8rem; }
+  .live { color: var(--accent); }
+  .summary { margin: var(--space-4) 0 0; }
+  ul { margin: var(--space-3) 0 0; padding-left: 1.1rem; }
+  li { margin-top: var(--space-2); }
+  li::marker { color: var(--accent); }
+
+  @media print {
+    .where { font-size: 8pt; }
+    h3 { font-size: 11pt; }
+    .when { font-size: 8pt; }
+    .summary, li { font-size: 9.5pt; line-height: 1.4; }
+    .summary { margin-top: 0.25rem; }
+    ul { margin-top: 0.15rem; }
+    li { margin-top: 0.1rem; }
+  }
+</style>

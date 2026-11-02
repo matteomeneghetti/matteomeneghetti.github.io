@@ -1,0 +1,113 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { SITE } from '../lib/site';
+import { getNotes, getProjects } from '../lib/content';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+
+// Hide sections that have nothing published yet; they appear on their own.
+const empty = new Set<string>();
+if ((await getProjects()).length === 0) empty.add('/projects');
+if ((await getNotes()).length === 0) empty.add('/notes');
+const nav = SITE.nav.filter((item) => !empty.has(item.href));
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand" aria-label={`${SITE.title}, home`}>
+      <Logo />
+      <span class="name">{SITE.title}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          nav.map(({ href, label }) => (
+            <li>
+              <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span class="sun"><Icon name="sun" /></span>
+        <span class="moon"><Icon name="moon" /></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const root = document.documentElement;
+  const sync = () => btn?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  sync();
+  btn?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('theme', next);
+    sync();
+  });
+</script>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    height: 3.75rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .brand:hover :global(.tile) { fill: var(--accent); }
+  .brand:hover :global(.dot) { fill: var(--bg); }
+  nav { display: flex; align-items: center; gap: var(--space-3); }
+  ul { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+  nav a {
+    display: block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  nav a:hover { color: var(--text); background: var(--code-bg); }
+  nav a[aria-current='page'] { color: var(--text); font-weight: 600; }
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .moon { display: none; }
+  :global(:root[data-theme='dark']) .sun { display: none; }
+  :global(:root[data-theme='dark']) .moon { display: block; }
+
+  @media (max-width: 40rem) {
+    .name { display: none; }
+    nav a { padding: var(--space-1) var(--space-2); }
+  }
+</style>

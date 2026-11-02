@@ -1,15 +1,24 @@
 {
-  "name": "cv",
-  "version": "1.0.0",
+  "name": "meneghetti-cv",
+  "version": "2.0.0",
   "private": true,
-  "description": "Personal CV built from resume.json",
+  "type": "module",
+  "description": "Personal site of Matteo Meneghetti: CV, projects and notes",
   "scripts": {
-    "build": "resumed render resume.json --theme jsonresume-theme-macchiato -o public/index.html",
-    "watch": "onchange resume.json themes/macchiato -- npm run build"
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
   },
-  "devDependencies": {
-    "jsonresume-theme-macchiato": "file:themes/macchiato",
-    "onchange": "^7.1.0",
-    "resumed": "^6.1.0"
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.1.2",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@lucide/astro": "^1.66.0",
+    "astro": "^7.4.5",
+    "typescript": "^6.0.3"
   }
 }

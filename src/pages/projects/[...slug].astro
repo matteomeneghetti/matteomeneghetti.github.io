@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Tags from '../../components/Tags.astro';
+import Icon from '../../components/Icon.astro';
+import { getProjects } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, period, role, org, tags, cover, coverAlt, links, draft } = project.data;
+---
+
+<Base title={title} description={summary} type="article">
+  <article class="container post">
+    <header>
+      <a href="/projects" class="back mono">← Projects</a>
+      <h1>{title}</h1>
+      <p class="lead muted">{summary}</p>
+      <dl class="facts mono">
+        <div><dt>When</dt><dd>{period}</dd></div>
+        {role && <div><dt>Role</dt><dd>{role}</dd></div>}
+        {org && <div><dt>Where</dt><dd>{org}</dd></div>}
+        {draft && <div><dt>Status</dt><dd class="draft">draft</dd></div>}
+      </dl>
+      <Tags tags={tags} />
+      {
+        links.length > 0 && (
+          <ul class="links">
+            {links.map((l) => (
+              <li><a href={l.url}>{l.label} <Icon name="external" size={14} /></a></li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+    {cover && <Image src={cover} alt={coverAlt ?? ''} width={1200} class="cover" />}
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post { padding-top: var(--space-7); }
+  header { max-width: var(--measure); margin-bottom: var(--space-6); }
+  .back { display: inline-block; font-size: 0.85rem; text-decoration: none; color: var(--muted); margin-bottom: var(--space-4); }
+  .back:hover { color: var(--accent); }
+  .lead { font-size: 1.15rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: var(--space-5); margin: var(--space-5) 0; font-size: 0.82rem; }
+  dt { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; }
+  dd { margin: 0; }
+  .draft { color: var(--accent); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-4); list-style: none; padding: 0; margin: var(--space-4) 0 0; }
+  .links a { display: inline-flex; align-items: center; gap: var(--space-1); }
+  .cover { width: 100%; max-width: 60rem; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: var(--space-6); }
+</style>

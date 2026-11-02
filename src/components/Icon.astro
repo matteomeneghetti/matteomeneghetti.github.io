@@ -1,0 +1,50 @@
+---
+/**
+ * Single entry point for icons.
+ * - UI icons: Lucide (https://lucide.dev), ISC license.
+ * - Brand logos: Font Awesome Free Brands (https://fontawesome.com), CC BY 4.0.
+ *   Lucide ships no brand logos, and Simple Icons has no LinkedIn mark.
+ */
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Download from '@lucide/astro/icons/download';
+import ExternalLink from '@lucide/astro/icons/external-link';
+import Mail from '@lucide/astro/icons/mail';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Moon from '@lucide/astro/icons/moon';
+import Rss from '@lucide/astro/icons/rss';
+import Sun from '@lucide/astro/icons/sun';
+import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+
+const ui = {
+  arrow: ArrowRight,
+  download: Download,
+  external: ExternalLink,
+  mail: Mail,
+  pin: MapPin,
+  moon: Moon,
+  rss: Rss,
+  sun: Sun,
+};
+const brands = { github: faGithub, linkedin: faLinkedin };
+
+interface Props {
+  name: keyof typeof ui | keyof typeof brands;
+  size?: number;
+  label?: string;
+}
+const { name, size = 18, label } = Astro.props;
+
+const role = label ? ('img' as const) : undefined;
+const hidden = label ? undefined : ('true' as const);
+const UiIcon = name in ui ? ui[name as keyof typeof ui] : undefined;
+const brand = name in brands ? brands[name as keyof typeof brands].icon : undefined;
+---
+
+{UiIcon && <UiIcon size={size} stroke-width={1.75} role={role} aria-label={label} aria-hidden={hidden} />}
+{
+  brand && (
+    <svg width={size} height={size} viewBox={`0 0 ${brand[0]} ${brand[1]}`} fill="currentColor" role={role} aria-label={label} aria-hidden={hidden}>
+      <path d={String(brand[4])} />
+    </svg>
+  )
+}
