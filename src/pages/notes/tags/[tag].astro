@@ -1,8 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import NoteList from '../../../components/NoteList.astro';
+import NoteList from '../../../components/ui/NoteList.astro';
 import { getNotes } from '../../../lib/content';
-import { slugify } from '../../../lib/site';
+import { slugify } from '../../../lib/resume';
 
 export async function getStaticPaths() {
   const notes = await getNotes();

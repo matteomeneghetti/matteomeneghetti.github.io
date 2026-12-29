@@ -7,11 +7,11 @@
     "email": "matteo@meneghetti.dev",
     "phone": "",
     "url": "https://meneghetti.dev",
-    "summary": "Software engineer and technical lead with 7+ years designing real-time firmware, industrial protocol stacks, and control systems across robotics, industrial automation, and biotech. Now leading a cross-functional team, owning roadmap and KPIs, while staying hands-on with the architecture. Product-minded, ships fast and iterates on user feedback.",
+    "summary": "Software engineer and technical lead with 7+ years designing real-time firmware, industrial protocol stacks, and control systems across robotics, industrial automation, and deeptech. Now leading a cross-functional team, owning roadmap and KPIs, while staying hands-on with the architecture. Product-minded, ships fast and iterates on user feedback.",
     "location": {
       "address": "",
       "postalCode": "",
-      "city": "Trieste",
+      "city": "",
       "countryCode": "IT",
       "region": ""
     },
@@ -57,14 +57,14 @@
       ]
     },
     {
-      "name": "EXOR International",
+      "name": "Exor International",
       "position": "Software Engineer",
       "url": "",
       "startDate": "2023-12",
       "endDate": "2024-11",
-      "summary": "Contributed to EXOR’s industrial HMI and edge computing platform, focusing on real-time communication protocol design and embedded systems development.",
+      "summary": "Contributed to Exor’s industrial HMI and edge computing platform, focusing on real-time communication protocol design and embedded systems development.",
       "highlights": [
-        "Designed and maintained the communication protocol stack for EXOR’s HMI product line, implementing industrial protocols including PROFINET, CAN and NMEA2000 for real-time field device connectivity",
+        "Designed and maintained the communication protocol stack for Exor’s HMI product line, implementing industrial protocols including PROFINET, CAN and NMEA2000 for real-time field device connectivity",
         "Authored technical design documents and roadmaps for protocol integration features, aligning engineering priorities with product strategy",
         "Collaborated with cross-functional teams to debug and resolve field-level communication issues across PLC and SCADA systems"
       ]

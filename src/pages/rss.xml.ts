@@ -1,7 +1,7 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getNotes } from '../lib/content';
-import { SITE } from '../lib/site';
+import { SITE } from '../data/site';
 
 export async function GET(context: APIContext) {
   const notes = (await getNotes()).filter((n) => !n.data.draft);

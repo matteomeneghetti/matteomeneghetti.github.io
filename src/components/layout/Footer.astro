@@ -1,12 +1,12 @@
 ---
 import Socials from './Socials.astro';
-import { SITE } from '../lib/site';
+import { SITE } from '../../data/site';
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container row">
-    <p class="muted">© {year} {SITE.title}</p>
+    <p class="mono subtle">© {year} {SITE.title}</p>
     <Socials rss />
   </div>
 </footer>
@@ -14,9 +14,10 @@ const year = new Date().getFullYear();
 <style>
   .site-footer {
     border-top: 1px solid var(--border);
-    margin-top: var(--space-8);
     padding-block: var(--space-5);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 1;
   }
   .row {
     display: flex;

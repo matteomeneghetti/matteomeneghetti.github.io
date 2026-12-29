@@ -1,18 +1,20 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE } from '../lib/site';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { SITE } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
   type?: 'website' | 'article';
+  watermark?: boolean;
 }
 
-const { title, description = SITE.description, type = 'website' } = Astro.props;
+const { title, description = SITE.description, type = 'website', watermark = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og-image.png', Astro.site);
 ---
 
 <!doctype html>
@@ -23,19 +25,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.title} · Notes`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE.title} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
 
     <!-- Apply the theme before first paint to avoid a flash. -->
     <script is:inline>
@@ -49,6 +56,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
+    {
+      watermark && (
+        <svg class="pavilion-watermark" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+          <circle cx="300" cy="300" r="282" stroke="var(--gold)" stroke-width="1" />
+          <circle cx="300" cy="300" r="218" stroke="var(--text)" stroke-width="0.75" stroke-dasharray="6 12" />
+          <circle cx="300" cy="300" r="148" stroke="var(--arc)" stroke-width="1" />
+          <line x1="20" y1="300" x2="580" y2="300" stroke="var(--text)" stroke-width="0.5" />
+          <line x1="300" y1="20" x2="300" y2="580" stroke="var(--text)" stroke-width="0.5" />
+        </svg>
+      )
+    }
     <Header />
     <main id="content">
       <slot />
@@ -56,3 +74,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Footer />
   </body>
 </html>
+
+<style>
+  .pavilion-watermark {
+    position: absolute;
+    top: -6.5rem;
+    right: -6rem;
+    width: 39rem;
+    height: 39rem;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.5s ease, filter 0.5s ease;
+  }
+  :global(:root[data-theme='dark']) .pavilion-watermark {
+    opacity: 0.10;
+    filter: drop-shadow(0 0 10px rgba(56, 217, 245, 0.16));
+  }
+  @media print {
+    .pavilion-watermark { display: none; }
+  }
+</style>

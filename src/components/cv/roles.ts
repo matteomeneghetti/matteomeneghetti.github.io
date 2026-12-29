@@ -1,4 +1,4 @@
-import { resume, formatRange, formatDuration } from '../../lib/site';
+import { resume, formatRange, formatDuration } from '../../lib/resume';
 
 export interface Role {
   i: number;

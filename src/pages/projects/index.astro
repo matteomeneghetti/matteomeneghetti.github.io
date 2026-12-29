@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectCard from '../../components/ui/ProjectCard.astro';
 import { getProjects } from '../../lib/content';
 
 const projects = await getProjects();
@@ -10,10 +10,9 @@ const projects = await getProjects();
   <div class="container page">
     <header class="page-head">
       <p class="eyebrow">Projects</p>
-      <h1>Things I've built</h1>
+      <h1>Hardware &amp; systems</h1>
       <p class="muted lead">
-        From bioreactor control platforms and industrial HMIs to force-controlled exoskeletons.
-        A closer look at the work behind the CV.
+        Bioreactor platforms, industrial communication stacks, and force-controlled robotics.
       </p>
     </header>
     {

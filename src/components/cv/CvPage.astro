@@ -2,8 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Section from './Section.astro';
 import Entry from './Entry.astro';
-import Icon from '../Icon.astro';
-import { resume, formatRange } from '../../lib/site';
+import Icon from '../layout/Icon.astro';
+import { resume, formatRange } from '../../lib/resume';
 
 /** Shared CV page. The Experience section is provided by the page via the "experience" slot. */
 
@@ -40,8 +40,8 @@ const focus = rest.join(' · ');
           }
           <li class="print-only"><Icon name="external" size={15} /><a href={basics.url}>{site}</a></li>
         </ul>
-        <button type="button" class="print-btn" onclick="window.print()">
-          <Icon name="download" size={16} /> Save as PDF
+        <button type="button" class="print-btn btn-chamfer" onclick="window.print()">
+          <Icon name="download" size={15} /> Save as PDF
         </button>
       </div>
     </header>
@@ -152,19 +152,9 @@ const focus = rest.join(' · ');
   .contact a:hover { text-decoration: underline; }
   .print-only { display: none !important; }
   .print-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    font: inherit;
-    font-size: 0.9rem;
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    cursor: pointer;
+    font-size: 0.84rem;
+    padding: 0.55rem 1.15rem;
   }
-  .print-btn:hover { border-color: var(--accent); color: var(--accent); }
 
   .summary { margin: 0; font-size: 1.05rem; max-width: var(--measure); }
 

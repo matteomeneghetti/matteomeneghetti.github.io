@@ -1,234 +1,128 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import { resume, SITE } from '../lib/site';
+import { HIRE, SITE } from '../data/site';
+import { resume } from '../lib/resume';
 
 const { basics, languages } = resume;
-const { available } = SITE.hire;
-
+const { available, emailSubject } = SITE.hire;
 const location = [basics.location.city, 'Italy'].join(', ');
-const mailto = `mailto:${basics.email}?subject=${encodeURIComponent('Project pitch')}`;
-
-const steps = [
-  {
-    stage: 'Prototype',
-    title: 'Get it working on the bench',
-    text: 'Firmware that brings your hardware to life: reading sensors, driving actuators and closing the control loop, so your idea becomes a machine that moves, measures and reacts.',
-  },
-  {
-    stage: 'Integrate',
-    title: 'Connect it to the world',
-    text: 'Software that lets your device talk to the rest of the system (other equipment, the cloud and the people operating it) plus the tools to make sense of its data.',
-  },
-  {
-    stage: 'Productize',
-    title: 'Make it ready to ship',
-    text: 'Turning a working prototype into reliable, maintainable software: solid architecture, hardening, testing and a clean handover to your team.',
-  },
-];
+const mailto = `mailto:${basics.email}?subject=${encodeURIComponent(emailSubject)}`;
 ---
 
 <Base
-  title="Pitch me an idea"
-  description={`${basics.name} is available for freelance embedded projects with startups and research labs: from rapid prototyping to product.`}
+  title="Work with me"
+  description={`${basics.name} partners with startups and research labs to design and ship embedded systems and physical products.`}
+  watermark
 >
-  <div class="container page">
-    <header class="head">
-      <p class="eyebrow">Have an idea?</p>
-      <h1>Embedded systems, from <span class="hl">rapid prototype</span> to product.</h1>
-      <p class="lead muted">
-        I help startups and research labs turn ideas into machines that actually work, writing the firmware and
-        software that make them move, measure and connect.
-      </p>
-      {
-        !available && (
-          <p class="badge mono booked">
-            <span class="dot" aria-hidden="true" />
-            Currently fully booked, but happy to hear about future projects.
-          </p>
-        )
-      }
-      <div class="actions">
-        <a href={mailto} class="btn primary"><Icon name="mail" size={16} /> {basics.email}</a>
-      </div>
-    </header>
+  <section class="container head">
+    <p class="eyebrow">{HIRE.eyebrow}</p>
+    <h1>{HIRE.headline}</h1>
+    <div class="gold-rule" aria-hidden="true"></div>
+    <p class="lead muted">{HIRE.lead}</p>
+    {!available && <p class="mono subtle booked">{HIRE.bookedNote}</p>}
+    <div class="actions">
+      <a href={mailto} class="btn-chamfer">
+        <span>{basics.email}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a href="/cv" class="mono muted">View full CV</a>
+    </div>
+  </section>
 
-    <section class="block" aria-labelledby="what">
-      <h2 id="what">What I do</h2>
-      <ol class="steps">
+  <section class="band band-tint">
+    <div class="container">
+      <p class="eyebrow">Where I help</p>
+      <ol class="cap-list">
         {
-          steps.map((s, i) => (
+          HIRE.capabilities.map((c) => (
             <li>
-              <span class="node" aria-hidden="true" />
-              <p class="stage mono">
-                {String(i + 1).padStart(2, '0')} · {s.stage}
-              </p>
-              <h3>{s.title}</h3>
-              <p class="muted">{s.text}</p>
+              <span class="cap-idx mono">{c.index}</span>
+              <h2>{c.area}</h2>
+              <p class="muted">{c.text}</p>
             </li>
           ))
         }
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section class="block split" aria-labelledby="who">
+  <section class="band">
+    <div class="container split">
       <div>
-        <h2 id="who">Who I work with</h2>
-        <ul class="list">
-          <li><strong>Startups</strong> going from a first prototype to a first product.</li>
-          <li><strong>Research labs</strong> that need reliable embedded systems and control for their experiments.</li>
+        <p class="eyebrow">Who I work with</p>
+        <ul class="plain-list">
+          {
+            HIRE.whoIWorkWith.map((item) => (
+              <li>
+                <strong>{item.lead}</strong> {item.text}
+              </li>
+            ))
+          }
         </ul>
       </div>
       <div>
-        <h2>How I work</h2>
-        <ul class="list">
-          <li><strong>Remote</strong>, based in {location} (CET).</li>
-          <li><strong>Open to relocation</strong> for the right project.</li>
+        <p class="eyebrow">Logistics</p>
+        <ul class="plain-list">
+          <li><strong>Remote</strong> from {location} (CET), open to relocation for the right build.</li>
           <li><strong>Languages:</strong> {languages.map((l) => l.language).join(', ')}.</li>
+          <li><strong>Direct line:</strong> <a href={mailto}>{basics.email}</a></li>
         </ul>
       </div>
-    </section>
-
-    <section class="block cta" aria-labelledby="contact">
-      <h2 id="contact">Pitch it to me</h2>
-      <p>
-        Send me an email with a few lines about what you're building, where it is today (idea, prototype, product)
-        and your timeline. I'll get back to you.
-      </p>
-      <a href={mailto} class="btn primary">Send your pitch <Icon name="arrow" size={16} /></a>
-    </section>
-  </div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .page { padding-top: var(--space-7); }
-  .head { max-width: 48rem; }
-  .hl { color: var(--accent); }
-  .lead { font-size: 1.15rem; max-width: var(--measure); }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: 0.85rem;
-    padding: var(--space-2) var(--space-3);
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
-    border-radius: 999px;
-    background: var(--surface);
+  .head {
+    padding-block: clamp(3rem, 6vw, 5rem) clamp(3rem, 5vw, 4.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-inline: auto;
   }
-  .dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
-  }
-  .booked { border-color: var(--border); }
-  .booked .dot { background: var(--muted); box-shadow: none; }
+  .head h1 { max-width: 18ch; margin: 0; }
+  .lead { max-width: 54ch; margin: 0; font-size: 1.05rem; line-height: 1.7; }
+  .booked { margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding-top: 0.5rem; }
 
-  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius);
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .primary { background: var(--text); color: var(--bg); }
-  .primary:hover { background: var(--accent); color: var(--bg); }
+  .band { border-top: 1px solid var(--border); padding-block: clamp(3rem, 5vw, 4.5rem); }
+  .band-tint { background: var(--bg-tint); }
 
-  .block { padding-block: var(--space-7) 0; }
-  .block h2 { margin-bottom: var(--space-5); }
-
-  /* progression: a rail fading from neutral to accent, with nodes that fill in step by step */
-  .steps {
-    --rail-y: 0.55rem;
-    position: relative;
+  .cap-list {
     list-style: none;
-    margin: 0;
+    margin: 1.25rem 0 0;
     padding: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .cap-list li {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-6);
+    grid-template-columns: 1fr;
+    gap: 0.5rem 2rem;
+    padding-block: 1.75rem;
+    align-items: baseline;
   }
-  .steps::before {
-    content: '';
-    position: absolute;
-    top: var(--rail-y);
-    left: 0;
-    right: 0;
-    height: 2px;
-    transform: translateY(-50%);
-    background: linear-gradient(to right, var(--border), var(--accent));
+  .cap-list li + li { border-top: 1px solid var(--border); }
+  @media (min-width: 50rem) {
+    .cap-list li { grid-template-columns: 3.5rem 16rem 1fr; }
   }
-  .steps li { position: relative; padding-top: var(--space-6); }
-  .node {
-    position: absolute;
-    top: var(--rail-y);
-    left: 0;
-    width: 1.1rem;
-    height: 1.1rem;
-    transform: translateY(-50%);
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--muted);
-  }
-  .steps li:nth-child(2) .node { border-color: color-mix(in srgb, var(--accent) 60%, var(--muted)); }
-  .steps li:nth-child(2) .node::after {
-    content: '';
-    position: absolute;
-    inset: 2px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--accent) 45%, transparent);
-  }
-  .steps li:last-child .node {
-    border-color: var(--accent);
-    background: var(--accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
-  }
-  .stage {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    margin-bottom: var(--space-2);
-  }
-  .steps h3 { margin-bottom: var(--space-2); }
-  .steps .muted { margin: 0; font-size: 0.95rem; }
+  .cap-idx { color: var(--gold); font-weight: 600; font-size: 0.8rem; }
+  .cap-list h2 { font-size: 1.125rem; margin: 0; }
+  .cap-list p { margin: 0; font-size: 0.95rem; line-height: 1.65; }
 
-  @media (max-width: 48rem) {
-    .steps { grid-template-columns: 1fr; gap: var(--space-5); padding-left: var(--space-6); }
-    .steps::before {
-      top: 0.55rem;
-      bottom: 0.55rem;
-      left: 0.55rem;
-      right: auto;
-      width: 2px;
-      height: auto;
-      transform: translateX(-50%);
-      background: linear-gradient(to bottom, var(--border), var(--accent));
-    }
-    .steps li { padding-top: 0; }
-    .node { top: 0.55rem; left: calc(-1 * var(--space-6) + 0.55rem); transform: translate(-50%, -50%); }
+  .split { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
+  @media (min-width: 48rem) {
+    .split { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
   }
-
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-7); }
-  .list { margin: 0; padding-left: 1.1rem; display: grid; gap: var(--space-2); }
-  .list li::marker { color: var(--accent); }
-
-  .cta {
-    margin-top: var(--space-7);
-    padding: var(--space-6);
-    border: 1px solid var(--border);
-    border-radius: calc(var(--radius) + 4px);
-    background: var(--surface);
-    max-width: 48rem;
+  .plain-list {
+    margin: 0.85rem 0 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--muted);
   }
-  .cta h2 { margin-bottom: var(--space-3); }
-
-  @media (max-width: 48rem) {
-    .split { grid-template-columns: 1fr; gap: var(--space-6); }
-  }
+  .plain-list strong { color: var(--text); font-weight: 560; }
+  .plain-list li::marker { color: var(--gold); }
 </style>

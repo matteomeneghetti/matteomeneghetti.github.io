@@ -1,9 +1,9 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Tags from '../../components/Tags.astro';
+import Tags from '../../components/ui/Tags.astro';
 import { getNotes } from '../../lib/content';
-import { formatDate, readingTime } from '../../lib/site';
+import { formatDate, readingTime } from '../../lib/resume';
 
 export async function getStaticPaths() {
   const notes = await getNotes();

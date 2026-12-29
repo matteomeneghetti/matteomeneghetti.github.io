@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Tags from './Tags.astro';
-import Icon from './Icon.astro';
+import Icon from '../layout/Icon.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -33,18 +33,14 @@ const { title, summary, period, org, tags, cover, coverAlt, draft } = project.da
     position: relative;
     display: flex;
     flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: calc(var(--radius) + 2px);
-    overflow: hidden;
-    transition: border-color 0.15s, transform 0.15s;
+    background: transparent;
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-4);
+    transition: border-color 0.15s ease;
   }
-  .card:hover { border-color: var(--accent); }
-  @media (prefers-reduced-motion: no-preference) {
-    .card:hover { transform: translateY(-2px); }
-  }
-  .cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--border); }
-  .body { display: flex; flex-direction: column; flex: 1; padding: var(--space-5); }
+  .card:hover { border-color: var(--gold); }
+  .cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--border); margin-bottom: var(--space-4); }
+  .body { display: flex; flex-direction: column; flex: 1; }
   .meta { margin: 0 0 var(--space-2); }
   .draft { color: var(--accent); }
   h3 { margin-bottom: var(--space-2); }

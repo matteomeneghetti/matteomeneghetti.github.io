@@ -1,0 +1,253 @@
+---
+/**
+ * Draggable Retina 3D hardware showcase for the hero.
+ * Edit tab labels, descriptions, and `showJumpLinks` in `src/data/site.ts`.
+ * Edit individual 3D scenes under `src/components/demos/hero/{biotech,robotics,software,embedded}.ts`.
+ */
+import { HERO } from '../../data/site';
+---
+
+<div class="hero-stage" data-hero-stage>
+  <div class="stage-bar">
+    <div class="domain-tabs" role="tablist" aria-label="Engineering domains">
+      {
+        HERO.domains.map((d, i) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-holo={d.id}
+            data-active={i === 0 ? 'true' : 'false'}
+            class="domain-tab"
+          >
+            {d.tabLabel}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="canvas-frame">
+    <div class="holo-aura" aria-hidden="true"></div>
+    <canvas class="holo-canvas" data-holo-canvas aria-label="Interactive 3D hardware visualization"></canvas>
+  </div>
+
+  <!-- All 3 captions occupy the same CSS Grid cell so switching tabs never shifts height or width -->
+  <div class="stage-caption">
+    {
+      HERO.domains.map((d, i) => (
+        <div
+          class="caption-panel"
+          data-caption-panel={d.id}
+          data-active={i === 0 ? 'true' : 'false'}
+          aria-hidden={i === 0 ? 'false' : 'true'}
+        >
+          <div class="caption-head mono">
+            <span class="cap-tag">{d.tag}</span>
+            {
+              HERO.showJumpLinks && (
+                <a class="stage-jump" href={d.jumpHref} tabindex={i === 0 ? undefined : -1}>
+                  {d.jumpLabel}
+                </a>
+              )
+            }
+          </div>
+          <p class="cap-stack mono">{d.stack}</p>
+          <p class="cap-desc muted">{d.description}</p>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import { mountHeroStage } from './hero/stage';
+  const el = document.querySelector<HTMLElement>('[data-hero-stage]');
+  if (el) mountHeroStage(el);
+</script>
+
+<style>
+  .hero-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    min-width: 0;
+  }
+  .stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .domain-tabs {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    overflow-x: auto;
+  }
+  .domain-tab {
+    position: relative;
+    background: transparent;
+    border: 0;
+    padding: 0.5rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.16s ease;
+  }
+  .domain-tab:hover { color: var(--text); }
+  .domain-tab[data-active='true'] {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .domain-tab[data-active='true']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--gold);
+  }
+  @media (max-width: 34rem) {
+    .domain-tabs { gap: 1rem; }
+  }
+
+  .canvas-frame {
+    position: relative;
+    padding: 0.25rem;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .canvas-frame::before,
+  .canvas-frame::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    z-index: 2;
+    transition: border-color 0.4s ease, filter 0.4s ease;
+  }
+  .canvas-frame::before {
+    top: 0; left: 0;
+    border-top: 1.5px solid var(--gold);
+    border-left: 1.5px solid var(--gold);
+  }
+  .canvas-frame::after {
+    bottom: 0; right: 0;
+    border-bottom: 1.5px solid var(--gold);
+    border-right: 1.5px solid var(--gold);
+  }
+
+  /* Obsidian Workshop borderless radial holoprojector glow (inactive in Daylight) */
+  .holo-aura {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    background:
+      radial-gradient(ellipse 42% 20% at 50% 82%, rgba(56, 217, 245, 0.16), rgba(56, 217, 245, 0.04) 52%, transparent 74%),
+      radial-gradient(ellipse 48% 46% at 50% 52%, rgba(56, 217, 245, 0.095), rgba(56, 217, 245, 0.025) 48%, transparent 72%);
+  }
+  :global(:root[data-theme='dark']) .holo-aura {
+    opacity: 1;
+  }
+  :global(:root[data-theme='dark']) .canvas-frame::before,
+  :global(:root[data-theme='dark']) .canvas-frame::after {
+    border-color: rgba(56, 217, 245, 0.65);
+    filter: drop-shadow(0 0 6px rgba(56, 217, 245, 0.38));
+  }
+  :global(:root[data-theme='dark']) .domain-tab[data-active='true']::after {
+    background: var(--arc);
+    box-shadow: 0 0 10px rgba(56, 217, 245, 0.55);
+  }
+
+  .holo-canvas {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 22.5rem;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+    transition: filter 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :global(:root[data-theme='dark']) .holo-canvas {
+    filter:
+      drop-shadow(0 0 3.5px rgba(56, 217, 245, 0.30))
+      drop-shadow(0 0 14px rgba(56, 217, 245, 0.12));
+  }
+  .holo-canvas:active { cursor: grabbing; }
+  @media (max-width: 36rem) {
+    .holo-canvas { height: 18.5rem; }
+  }
+
+  .stage-caption {
+    display: grid;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+  .caption-panel {
+    grid-area: 1 / 1;
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+  }
+  .caption-panel[data-active='true'] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .caption-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    font-size: 0.74rem;
+    margin-bottom: 0.25rem;
+  }
+  .cap-tag {
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .stage-jump {
+    font-size: 0.74rem;
+    color: var(--muted);
+    text-decoration-color: var(--gold);
+    white-space: nowrap;
+  }
+  .stage-jump:hover { color: var(--text); }
+  .cap-stack {
+    margin: 0 0 0.45rem;
+    font-size: 0.74rem;
+    color: var(--arc);
+  }
+  .cap-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .holo-aura,
+    .holo-canvas,
+    .canvas-frame::before,
+    .canvas-frame::after,
+    .caption-panel {
+      transition: none;
+    }
+  }
+</style>

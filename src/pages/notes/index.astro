@@ -1,8 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import NoteList from '../../components/NoteList.astro';
-import Tags from '../../components/Tags.astro';
-import Icon from '../../components/Icon.astro';
+import NoteList from '../../components/ui/NoteList.astro';
+import Tags from '../../components/ui/Tags.astro';
+import Icon from '../../components/layout/Icon.astro';
 import { getNotes } from '../../lib/content';
 
 const notes = await getNotes();
@@ -13,10 +13,9 @@ const tags = [...new Set(notes.flatMap((n) => n.data.tags))].sort();
   <div class="container page">
     <header class="page-head">
       <p class="eyebrow">Notes</p>
-      <h1>Notes from the bench</h1>
+      <h1>Engineering notes</h1>
       <p class="muted lead">
-        Write-ups on embedded systems, Zephyr, industrial protocols, control and robotics.
-        Things I learned the hard way, written down so you don't have to.
+        Technical write-ups on embedded systems, Zephyr RTOS, industrial fieldbuses, control loops, and robotics.
       </p>
       <a href="/rss.xml" class="rss mono"><Icon name="rss" size={15} /> Subscribe via RSS</a>
     </header>

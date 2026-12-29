@@ -1,13 +1,12 @@
 ---
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { SITE } from '../lib/site';
-import { getNotes, getProjects } from '../lib/content';
+import { SITE } from '../../data/site';
+import { getNotes, getProjects } from '../../lib/content';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 
-// Hide sections that have nothing published yet; they appear on their own.
 const empty = new Set<string>();
 if ((await getProjects()).length === 0) empty.add('/projects');
 if ((await getNotes()).length === 0) empty.add('/notes');
@@ -33,8 +32,8 @@ const nav = SITE.nav.filter((item) => !empty.has(item.href));
         }
       </ul>
       <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
-        <span class="sun"><Icon name="sun" /></span>
-        <span class="moon"><Icon name="moon" /></span>
+        <span class="sun"><Icon name="sun" size={15} /></span>
+        <span class="moon"><Icon name="moon" size={15} /></span>
       </button>
     </nav>
   </div>
@@ -43,71 +42,94 @@ const nav = SITE.nav.filter((item) => !empty.has(item.href));
 <script>
   const btn = document.querySelector<HTMLButtonElement>('.theme-toggle');
   const root = document.documentElement;
-  const sync = () => btn?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  const sync = () => {
+    const isDark = root.dataset.theme === 'dark';
+    btn?.setAttribute('aria-pressed', String(isDark));
+    btn?.setAttribute('title', isDark ? 'Switch to Daylight Titanium' : 'Dim lights · Obsidian Workshop');
+  };
   sync();
   btn?.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     localStorage.setItem('theme', next);
     sync();
+    window.dispatchEvent(new CustomEvent('site:themechange', { detail: next }));
   });
 </script>
 
 <style>
   .site-header {
     border-bottom: 1px solid var(--border);
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: blur(8px);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(10px);
     position: sticky;
     top: 0;
-    z-index: 5;
+    z-index: 10;
   }
   .bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    height: 3.75rem;
+    height: 4rem;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: var(--space-3);
+    gap: 0.75rem;
     text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 0.96rem;
     font-weight: 600;
+    letter-spacing: -0.02em;
   }
-  .brand:hover :global(.tile) { fill: var(--accent); }
-  .brand:hover :global(.dot) { fill: var(--bg); }
-  nav { display: flex; align-items: center; gap: var(--space-3); }
-  ul { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+  .brand:hover :global(.logo) { transform: rotate(90deg); }
+  nav { display: flex; align-items: center; gap: var(--space-4); }
+  ul { display: flex; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
   nav a {
     display: block;
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius);
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: 0.88rem;
     color: var(--muted);
+    padding-block: 0.25rem;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
-  nav a:hover { color: var(--text); background: var(--code-bg); }
-  nav a[aria-current='page'] { color: var(--text); font-weight: 600; }
+  nav a:hover { color: var(--text); }
+  nav a[aria-current='page'] {
+    color: var(--text);
+    font-weight: 600;
+    border-bottom-color: var(--gold);
+  }
   .theme-toggle {
     display: grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
     background: transparent;
-    color: var(--text);
+    color: var(--muted);
     cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
   }
-  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .theme-toggle:hover { border-color: var(--gold); color: var(--text); }
+  :global(:root[data-theme='dark']) .theme-toggle {
+    border-color: rgba(56, 217, 245, 0.32);
+    color: var(--arc);
+    box-shadow: 0 0 12px rgba(56, 217, 245, 0.16);
+  }
+  :global(:root[data-theme='dark']) .theme-toggle:hover {
+    border-color: var(--arc);
+    box-shadow: 0 0 16px rgba(56, 217, 245, 0.32);
+  }
   .moon { display: none; }
   :global(:root[data-theme='dark']) .sun { display: none; }
   :global(:root[data-theme='dark']) .moon { display: block; }
 
   @media (max-width: 40rem) {
     .name { display: none; }
-    nav a { padding: var(--space-1) var(--space-2); }
+    nav { gap: var(--space-3); }
+    ul { gap: var(--space-3); }
   }
 </style>
