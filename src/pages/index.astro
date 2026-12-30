@@ -25,19 +25,14 @@ const notes = (await getNotes()).slice(0, 3);
     <div class="hero-copy">
       <div class="hero-meta mono">
         <span class="live-status">
-          <span class="live-dot" aria-hidden="true"></span>
-          {current ? `${current.position} · ${current.name}` : basics.label}
+          {current ? `${current.position}, ${current.name}` : basics.label}
         </span>
         {basics.location.city && (
-          <>
-            <span class="subtle" aria-hidden="true">·</span>
-            <span class="subtle">{basics.location.city}</span>
-          </>
+          <span class="subtle">{basics.location.city}</span>
         )}
       </div>
 
       <div class="hero-titles">
-        <p class="hello muted">{HERO.greeting}</p>
         <h1>{HERO.headline}</h1>
       </div>
 
@@ -74,7 +69,7 @@ const notes = (await getNotes()).slice(0, 3);
     <div class="container">
       <header class="band-head">
         <div>
-          <p class="eyebrow">Curriculum Vitae · Experience</p>
+          <p class="eyebrow">Experience</p>
           <h2>Products &amp; systems I've built</h2>
         </div>
         <a href="/cv" class="mono head-link">Printable A4 CV / PDF →</a>
@@ -280,7 +275,7 @@ const notes = (await getNotes()).slice(0, 3);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.35rem 0.9rem;
     font-size: 0.76rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -288,15 +283,7 @@ const notes = (await getNotes()).slice(0, 3);
     font-weight: 600;
   }
   .live-status { display: inline-flex; align-items: center; gap: 0.5rem; }
-  .live-dot {
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 999px;
-    background: var(--arc);
-    box-shadow: 0 0 8px var(--arc);
-  }
   .hero-titles { display: flex; flex-direction: column; gap: 0.55rem; }
-  .hello { margin: 0; font-size: 1.125rem; font-weight: 500; }
   h1 { margin: 0; }
   .lead { margin: 0; font-size: 1rem; line-height: 1.72; max-width: 44ch; }
   .hero-actions {

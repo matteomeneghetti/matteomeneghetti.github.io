@@ -159,8 +159,8 @@ export function drawSoftwareScene(
     drawOrthogonalBus(ctx, fCam, dnPath, t, pal.gold, 1.05, 0.50, st.dnCol, 2, 0.28, idx * 0.37);
   });
 
-  drawMarginCallout(ctx, fCam, pal, mapScr(-0.88, -0.32), 'left', 0.16, 'SCADA / HMI', 'Piccolo OS · control room', pal.arc);
-  drawMarginCallout(ctx, fCam, pal, [-0.34, 0.44, txZ], 'left', 0.52, 'TELEMETRY ↑', 'Floor → SCADA · MQTT', pal.arc);
-  drawMarginCallout(ctx, fCam, pal, [0.36, 0.40, rxZ], 'right', 0.39, 'COMMANDS ↓', 'SCADA → PLC · setpoints', pal.gold);
-  drawMarginCallout(ctx, fCam, pal, [s3X + 0.20, flY - 0.18, s3Z], 'right', 0.78, 'FACTORY FLOOR', 'PROFINET · CAN · Modbus', pal.red);
+  drawMarginCallout(ctx, fCam, pal, mapScr(-0.88, -0.32), 'left', 0.16, 'SCADA', 'HMI · IIoT', pal.arc);
+  drawMarginCallout(ctx, fCam, pal, [-0.34, 0.44, txZ], 'left', 0.52, 'TELEMETRY ↑', 'PLC → SCADA', pal.arc);
+  drawMarginCallout(ctx, fCam, pal, [0.36, 0.40, rxZ], 'right', 0.39, 'COMMANDS ↓', 'SCADA → PLC', pal.gold);
+  drawMarginCallout(ctx, fCam, pal, [s3X + 0.20, flY - 0.18, s3Z], 'right', 0.78, 'FACTORY FLOOR', 'Fieldbuses · Actuators · PLCs', pal.red);
 }

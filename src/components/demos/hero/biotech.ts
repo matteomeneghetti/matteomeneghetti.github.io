@@ -1090,10 +1090,21 @@ export function drawBiotechScene(
 
   const cy = Math.cos(bioCam.yaw), sy = Math.sin(bioCam.yaw);
   const tx = R * cy, tz = -R * sy;
-  const spin = t * 3.6;
+
+  // Live telemetry signals (computed up front so motion integrates cleanly with zero phase jitter)
+  const temp = 32 + Math.sin(t * 0.42) * 0.15;
+  const ph = 5.5 + Math.sin(t * 0.55 + 1.3) * 0.05;
+  const doPct = 30 + Math.sin(t * 0.35 + 2.7) * 3;
+  const rpm = 543 + Math.sin(t * 0.48 + 0.7) * 5;
+  const airVvm = 1.2 + Math.sin(t * 0.38 + 2.1) * 0.1;
+
+  // Exact time-integrals of normalized RPM and air flow so animation speed tracks readouts smoothly
+  const spinT = t - (5 / (543 * 0.48)) * (Math.cos(t * 0.48 + 0.7) - Math.cos(0.7));
+  const airT = t - (0.1 / (1.2 * 0.38)) * (Math.cos(t * 0.38 + 2.1) - Math.cos(2.1));
+  const spin = spinT * 3.6;
 
   // --- 1. Under-vessel bottom air sparging inlet & sterile 0.2µm gas filter ---
-  drawBottomSpargeInlet(ctx, bioCam, pal, yBot, t);
+  drawBottomSpargeInlet(ctx, bioCam, pal, yBot, airT);
 
   // --- 2. Machined flat bottom baseplate + cylindrical glass back tint & culture medium fill ---
   // Flat cylindrical stainless bottom flange closing the bottom of the glass cylinder
@@ -1257,7 +1268,7 @@ export function drawBiotechScene(
   for (let k = 0; k < primaryCount; k++) {
     const seed = (k * 0.6180339887) % 1;
     const speed = 0.82 + (k % 3) * 0.10;
-    const prog = (t * speed + k / primaryCount) % 1;
+    const prog = (airT * speed + k / primaryCount) % 1;
     const by = yStoneEmit - prog * (yStoneEmit - (yImpLow + 0.015));
 
     const ang = seed * Math.PI * 2 + t * 0.65;
@@ -1281,13 +1292,13 @@ export function drawBiotechScene(
     const seed = ((k + 7) * 0.6180339887) % 1;
     const blade = k % 4;
     const speed = 0.56 + (k % 5) * 0.055;
-    const prog = (t * speed + k / midCount) % 1;
+    const prog = (airT * speed + k / midCount) % 1;
     // Slight Rushton radial-jet dip/pause right at the blade plane before curving upward
     const riseCurve = Math.pow(prog, 1.15);
     const by = yImpLow + Math.sin(prog * Math.PI) * 0.018 - riseCurve * (yImpLow - yImpHigh);
 
     // Spawned directly off the spinning lower blade tips (lv=1 offset 0.48), then carried in baffled swirl
-    const birthSpin = (t - prog / speed) * 3.6;
+    const birthSpin = (spinT - prog / speed) * 3.6;
     const baseAngle = birthSpin + (blade * Math.PI) / 2 + 0.48 + (seed - 0.5) * 0.42;
     const swirl = prog * 2.1;
     // Radial discharge jet flares quickly outward off the blade tips (0.14 -> 0.32..0.46)
@@ -1313,10 +1324,10 @@ export function drawBiotechScene(
     const seed = ((k + 19) * 0.6180339887) % 1;
     const blade = k % 4;
     const speed = 0.44 + (k % 6) * 0.045;
-    const prog = (t * speed + k / fineCount) % 1;
+    const prog = (airT * speed + k / fineCount) % 1;
     const by = yImpHigh - prog * (yImpHigh - (yLiq + 0.015));
 
-    const birthSpin = (t - prog / speed) * 3.6;
+    const birthSpin = (spinT - prog / speed) * 3.6;
     const baseAngle = birthSpin + (blade * Math.PI) / 2 + (seed - 0.5) * 0.85;
     const swirl = prog * 2.4;
     const jetOut = 1 - Math.exp(-prog * 4.5);
@@ -1430,7 +1441,7 @@ export function drawBiotechScene(
   const doAnchor: Vec3 = [doPos[0], 0.28, doPos[1]];
   const pHOnRight = proj(pHAnchor, bioCam).x >= proj(doAnchor, bioCam).x;
 
-  // Top-right: mechanically coupled agitator motor with DO Cascade control
+  // Top-right: mechanically coupled agitator motor with live RPM reading
   drawMarginCallout(
     ctx,
     bioCam,
@@ -1439,17 +1450,20 @@ export function drawBiotechScene(
     'right',
     0.15,
     'AGITATOR MOTOR',
-    'DO Cascade · coupled',
+    `${Math.round(rpm)} RPM`,
     pal.gold,
   );
 
-  // Mid-left & mid-right: pH/Temp (red probe) and DO (blue probe)
+  // Mid-left & mid-right: pH/Temp (red probe) and DO (blue probe) with live online readings
+  const phTempSub = `${ph.toFixed(2)} pH · ${temp.toFixed(2)} °C`;
+  const doSub = `${doPct.toFixed(1)}% O₂`;
+
   const leftProbe = pHOnRight
-    ? { pos: doAnchor, label: 'DISSOLVED OXYGEN', sub: 'optical O₂', accent: pal.arc }
-    : { pos: pHAnchor, label: 'pH / TEMPERATURE', sub: 'inline sensing', accent: pal.red };
+    ? { pos: doAnchor, label: 'DISSOLVED OXYGEN', sub: doSub, accent: pal.arc }
+    : { pos: pHAnchor, label: 'pH / TEMPERATURE', sub: phTempSub, accent: pal.red };
   const rightProbe = pHOnRight
-    ? { pos: pHAnchor, label: 'pH / TEMPERATURE', sub: 'inline sensing', accent: pal.red }
-    : { pos: doAnchor, label: 'DISSOLVED OXYGEN', sub: 'optical O₂', accent: pal.arc };
+    ? { pos: pHAnchor, label: 'pH / TEMPERATURE', sub: phTempSub, accent: pal.red }
+    : { pos: doAnchor, label: 'DISSOLVED OXYGEN', sub: doSub, accent: pal.arc };
 
   drawMarginCallout(
     ctx,
@@ -1474,7 +1488,7 @@ export function drawBiotechScene(
     rightProbe.accent,
   );
 
-  // Bottom-left: sintered micro-sparging stone at the bottom
+  // Bottom-left: sintered micro-sparging stone with live air flow reading
   drawMarginCallout(
     ctx,
     bioCam,
@@ -1482,8 +1496,8 @@ export function drawBiotechScene(
     [0, ySparger, 0],
     'left',
     0.84,
-    'BOTTOM SPARGING',
-    'air sparging',
+    'AIR SPARGING',
+    `${airVvm.toFixed(2)} VVM`,
     pal.arc,
   );
 }

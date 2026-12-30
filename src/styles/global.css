@@ -1,14 +1,12 @@
-@import '@fontsource-variable/space-grotesk';
-@import '@fontsource-variable/inter/opsz.css';
-@import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/500.css';
-@import '@fontsource/ibm-plex-mono/600.css';
+@import '@fontsource-variable/archivo';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/jetbrains-mono';
 
 /* ---------- Stark Expo Architectural Tokens ---------- */
 :root {
-  --font-display: 'Space Grotesk Variable', 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif;
-  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  --font-display: 'Archivo Variable', 'Helvetica Neue', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
 
   --measure: 66ch;
   --wide: 68rem;
@@ -100,8 +98,8 @@ img, svg { display: block; max-width: 100%; height: auto; }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   font-weight: 600;
   font-optical-sizing: auto;
   text-wrap: balance;
@@ -109,9 +107,9 @@ h1, h2, h3, h4 {
 }
 h1 {
   font-size: clamp(2.25rem, 4.3vw + 0.9rem, 3.35rem);
-  font-weight: 600;
-  line-height: 1.03;
-  letter-spacing: -0.038em;
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.032em;
 }
 h2 { font-size: clamp(1.55rem, 2.2vw + 0.8rem, 2.15rem); letter-spacing: -0.03em; }
 h3 { font-size: 1.25rem; }
@@ -186,10 +184,10 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-7) 0; }
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   color: var(--gold);
   margin: 0 0 var(--space-2);
 }
@@ -200,7 +198,11 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-7) 0; }
 }
 .muted { color: var(--muted); }
 .subtle { color: var(--subtle); }
-.mono { font-family: var(--font-mono); font-size: 0.82em; }
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-variant-numeric: tabular-nums;
+}
 .tabular { font-variant-numeric: tabular-nums; }
 
 .btn-chamfer {
@@ -215,11 +217,8 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-7) 0; }
   font-weight: 560;
   letter-spacing: -0.01em;
   border: 0;
+  border-radius: 2px;
   cursor: pointer;
-  clip-path: polygon(
-    8px 0, 100% 0, 100% calc(100% - 8px),
-    calc(100% - 8px) 100%, 0 100%, 0 8px
-  );
   transition: opacity 0.15s ease, background-color 0.15s ease;
 }
 .btn-chamfer:hover {

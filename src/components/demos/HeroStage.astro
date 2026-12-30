@@ -28,7 +28,6 @@ import { HERO } from '../../data/site';
   </div>
 
   <div class="canvas-frame">
-    <div class="holo-aura" aria-hidden="true"></div>
     <canvas class="holo-canvas" data-holo-canvas aria-label="Interactive 3D hardware visualization"></canvas>
   </div>
 
@@ -146,29 +145,12 @@ import { HERO } from '../../data/site';
     border-right: 1.5px solid var(--gold);
   }
 
-  /* Obsidian Workshop borderless radial holoprojector glow (inactive in Daylight) */
-  .holo-aura {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0;
-    transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-    background:
-      radial-gradient(ellipse 42% 20% at 50% 82%, rgba(56, 217, 245, 0.16), rgba(56, 217, 245, 0.04) 52%, transparent 74%),
-      radial-gradient(ellipse 48% 46% at 50% 52%, rgba(56, 217, 245, 0.095), rgba(56, 217, 245, 0.025) 48%, transparent 72%);
-  }
-  :global(:root[data-theme='dark']) .holo-aura {
-    opacity: 1;
-  }
   :global(:root[data-theme='dark']) .canvas-frame::before,
   :global(:root[data-theme='dark']) .canvas-frame::after {
     border-color: rgba(56, 217, 245, 0.65);
-    filter: drop-shadow(0 0 6px rgba(56, 217, 245, 0.38));
   }
   :global(:root[data-theme='dark']) .domain-tab[data-active='true']::after {
     background: var(--arc);
-    box-shadow: 0 0 10px rgba(56, 217, 245, 0.55);
   }
 
   .holo-canvas {
@@ -179,12 +161,6 @@ import { HERO } from '../../data/site';
     display: block;
     cursor: grab;
     touch-action: none;
-    transition: filter 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  :global(:root[data-theme='dark']) .holo-canvas {
-    filter:
-      drop-shadow(0 0 3.5px rgba(56, 217, 245, 0.30))
-      drop-shadow(0 0 14px rgba(56, 217, 245, 0.12));
   }
   .holo-canvas:active { cursor: grabbing; }
   @media (max-width: 36rem) {
@@ -242,8 +218,6 @@ import { HERO } from '../../data/site';
     line-height: 1.6;
   }
   @media (prefers-reduced-motion: reduce) {
-    .holo-aura,
-    .holo-canvas,
     .canvas-frame::before,
     .canvas-frame::after,
     .caption-panel {

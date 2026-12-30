@@ -50,11 +50,11 @@ export const SITE = {
 } as const;
 
 export const HERO = {
-  greeting: `Hi, I'm ${resume.basics.name.split(' ')[0]}.`,
-  headline: 'Building embedded systems for the physical world.',
+  greeting: '',
+  headline: 'Firmware, control systems and real hardware.',
   /** Intro copy shown under the hero headline. */
   intro:
-    "I'm an embedded engineer who takes hardware from early prototypes to shipped products, across deeptech, industrial systems and robotics.",
+    'I take embedded systems from bench prototypes to shipped products across deeptech, industrial automation and robotics.',
   /**
    * Set to `false` to hide the "See <Company> ↓" jump links under the Hero 3D stage.
    */
@@ -62,7 +62,7 @@ export const HERO = {
   domains: [
     {
       id: 'deeptech',
-      tabLabel: '01 · Deeptech',
+      tabLabel: 'Biotech',
       tag: 'STIRRED-TANK BIOREACTOR',
       stack: 'Control Systems · Sensor integration · HMI',
       description:
@@ -74,7 +74,7 @@ export const HERO = {
     },
     {
       id: 'robotics',
-      tabLabel: '02 · Robotics',
+      tabLabel: 'Robotics',
       tag: 'ROBOTIC MANIPULATOR',
       stack: 'Kinematics · System Dynamics · Impedance/Admittance Control',
       description:
@@ -86,7 +86,7 @@ export const HERO = {
     },
     {
       id: 'software',
-      tabLabel: '03 · Software',
+      tabLabel: 'Software',
       tag: 'FIELDBUS · SCADA',
       stack: 'ETHERNET · CAN · Modbus · MQTT',
       description:
@@ -98,7 +98,7 @@ export const HERO = {
     },
     {
       id: 'embedded',
-      tabLabel: '04 · Embedded',
+      tabLabel: 'Embedded',
       tag: 'Edge Computing',
       stack: 'Zephyr RTOS · SPI · I2C · UART · SWD',
       description:
@@ -121,32 +121,32 @@ export const CHAPTER_META: Record<
 > = {
   'Arsenale Bioyards': {
     id: 'chapter-arsenale',
-    stack: 'Zephyr RTOS · Embedded Systems · Modbus RTU · CAN · MQTT · Python',
+    stack: 'RTOS · Fieldbuses · Sensors & Actuators · Product roadmap',
     demo: 'piccolo',
   },
   'Exor International': {
     id: 'chapter-exor',
-    stack: 'PROFINET · CAN · NMEA2000 · PLC · SCADA · Edge HMI',
+    stack: 'PLC · SCADA · Edge HMI',
     demo: 'exor',
   },
   'ALTAIR Robotics Laboratory': {
     id: 'chapter-altair',
-    stack: 'C / C++ · Closed-Loop Control · Actuators · Exoskeletons',
+    stack: 'Closed-Loop Control · System Modeling · Machine Learning',
     demo: 'forcecast',
   },
 };
 
 export const CONTACT = {
-  eyebrow: 'Direct Line',
-  headline: 'Building a hardware product?',
-  body: 'I partner with startups and research labs on embedded systems architecture, real-time control, and taking hardware prototypes to shippable products.',
-  locationNote: `${resume.basics.location.city}, Italy (CET) · Remote / Open to relocation`,
+  eyebrow: 'Contact',
+  headline: 'Get in touch',
+  body: 'Currently open to selective advisory and embedded architecture work. Happy to talk through hard firmware or control problems.',
+  locationNote: `${resume.basics.location.city}, Italy (CET) · Remote or relocation`,
 };
 
 export const HIRE = {
-  eyebrow: 'Advisory & Embedded Product Development',
-  headline: 'Building a hardware product?',
-  lead: 'I work with hardware startups and research labs on embedded architecture, closed-loop control, and taking prototypes all the way to shippable products.',
+  eyebrow: 'Advisory & Development',
+  headline: 'Embedded & control engineering',
+  lead: 'I work with hardware startups and research labs on firmware architecture, closed-loop control, and shipping reliable machines.',
   bookedNote: 'Currently booked on active builds, though happy to hear about upcoming projects.',
   capabilities: [
     {

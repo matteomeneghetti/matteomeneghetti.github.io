@@ -3,7 +3,7 @@
  * visibility-aware animation loop helper used by all interactive demos.
  */
 
-export const MONO_FONT = '"IBM Plex Mono", "SF Mono", ui-monospace, monospace';
+export const MONO_FONT = '"JetBrains Mono Variable", "SF Mono", ui-monospace, monospace';
 
 export interface ThemePalette {
   isDark: boolean;
