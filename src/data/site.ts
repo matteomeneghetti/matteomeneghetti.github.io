@@ -146,23 +146,23 @@ export const CONTACT = {
 export const HIRE = {
   eyebrow: 'Advisory & Development',
   headline: 'Embedded & control engineering',
-  lead: 'I work with hardware startups and research labs on firmware architecture, closed-loop control, and shipping reliable machines.',
+  lead: 'I work with hardware startups and research labs on firmware architecture, closed-loop control and shipping reliable machines.',
   bookedNote: 'Currently booked on active builds, though happy to hear about upcoming projects.',
   capabilities: [
     {
       index: '01',
       area: 'System Architecture & Bring-Up',
-      text: 'Bringing new hardware to life from early prototypes—embedded RTOS design (Zephyr, C/C++), sensor pipelines, actuator control loops, and cross-discipline ME/EE/software alignment.',
+      text: 'Bringing new hardware to life from early prototypes. Focus on embedded RTOS design (Zephyr RTOS, C/C++), data pipelines, control loops and cross-discipline alignment.',
     },
     {
       index: '02',
-      area: 'Industrial Protocols & SCADA / HMI',
-      text: 'Connecting field hardware cleanly to operators and the cloud—deterministic PROFINET, CAN, Modbus RTU, NMEA2000, MQTT telemetry, operator interfaces, and Python data tooling.',
+      area: 'Industrial Protocols & SCADA',
+      text: 'Connecting field hardware cleanly to operators and the cloud via fieldbuses.',
     },
     {
       index: '03',
       area: 'Prototype to Shippable Product',
-      text: 'Turning working bench setups into reliable, maintainable products: roadmap scoping, architecture hardening, testing, and clean technical handover to your engineering team.',
+      text: 'Turning working bench setups into reliable, maintainable products: architecture hardening, testing and clean technical handover to your engineering team.',
     },
   ],
   whoIWorkWith: [
