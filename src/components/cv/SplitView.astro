@@ -118,16 +118,16 @@ const visualOrder = companies.flatMap((c) => c.roles);
     position: absolute;
     left: calc(var(--x) - var(--indent));
     top: 0.55rem;
-    width: 0.65rem;
-    height: 0.65rem;
+    width: 0.6rem;
+    height: 0.6rem;
     transform: translate(-50%, -50%);
     border-radius: 50%;
     background: var(--bg);
-    border: 1.5px solid var(--gold);
+    border: 1.5px solid var(--border-strong);
   }
   .current .node {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--text);
+    border-color: var(--text);
   }
 
   .company-head {
@@ -139,13 +139,13 @@ const visualOrder = companies.flatMap((c) => c.roles);
   }
   .co {
     font-size: 0.7rem;
-    font-weight: 600;
+    font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--gold);
+    color: var(--subtle);
   }
-  .co a { color: inherit; text-decoration: none; }
-  .yrs { font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
+  .co a { color: inherit; border-bottom: 0; }
+  .yrs { font-size: 0.68rem; color: var(--subtle); white-space: nowrap; }
 
   .roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
   .item {
@@ -156,17 +156,18 @@ const visualOrder = companies.flatMap((c) => c.roles);
     gap: var(--space-3);
     padding: var(--space-2) var(--space-3);
     margin-left: calc(-1 * var(--space-3));
-    border-radius: var(--radius);
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    background: color-mix(in srgb, var(--accent) calc(var(--sel) * 9%), transparent);
+    background: color-mix(in srgb, var(--surface-subtle) calc(var(--sel) * 100%), transparent);
+    transition: background-color 0.15s ease;
   }
-  .item:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  .item:hover { background: var(--surface-hover); }
   .pos {
-    font-size: 0.95rem;
-    font-weight: calc(500 + var(--sel) * 150);
-    color: color-mix(in srgb, var(--accent) calc(var(--sel) * 100%), var(--text));
+    font-size: 0.9rem;
+    font-weight: calc(450 + var(--sel) * 150);
+    color: color-mix(in srgb, var(--text) calc(var(--sel) * 100%), var(--muted));
   }
-  .when { font-size: 0.72rem; color: var(--muted); }
+  .when { font-size: 0.72rem; color: var(--subtle); }
 
   /* ---- detail ---- */
   .panels {

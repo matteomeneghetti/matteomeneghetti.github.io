@@ -10,7 +10,7 @@ const { notes } = Astro.props;
 
 {
   notes.length === 0 ? (
-    <p class="muted empty">Nothing published yet — first notes are on the way.</p>
+    <p class="muted empty">Nothing published yet. First notes are on the way.</p>
   ) : (
     <ol class="notes">
       {notes.map((n) => (
@@ -42,17 +42,17 @@ const { notes } = Astro.props;
   }
   li:last-child { border-bottom: 1px solid var(--border); }
   time { padding-top: 0.15rem; }
-  .title { font-weight: 600; text-decoration: none; }
-  .title:hover { text-decoration: underline; text-decoration-color: var(--accent); }
-  p { margin: var(--space-1) 0 0; font-size: 0.95rem; }
+  .title { font-weight: 500; border-bottom: 0; }
+  .title:hover { text-decoration: underline; text-decoration-color: var(--border-hover); text-underline-offset: 3px; }
+  p { margin: var(--space-1) 0 0; font-size: 0.875rem; }
   .draft {
     margin-left: var(--space-2);
     font-family: var(--font-mono);
     font-size: 0.7rem;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--subtle);
   }
-  .empty { padding: var(--space-5); border: 1px dashed var(--border); border-radius: var(--radius); }
+  .empty { padding: var(--space-5); border: 1px dashed var(--border); border-radius: var(--radius-lg); }
   @media (max-width: 40rem) {
     li { grid-template-columns: 1fr; gap: var(--space-1); }
   }

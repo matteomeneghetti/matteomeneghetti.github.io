@@ -49,7 +49,7 @@ export function selectionCss(prefix: string, n: number): string {
   for (let i = 0; i < n; i++) {
     css += `#${prefix}-${i}:checked ~ .views .${prefix}-panel-${i}{display:block}`;
     css += `#${prefix}-${i}:checked ~ .views .${prefix}-item-${i}{--selected:1}`;
-    css += `#${prefix}-${i}:focus-visible ~ .views .${prefix}-item-${i}{outline:2px solid var(--accent);outline-offset:3px}`;
+    css += `#${prefix}-${i}:focus-visible ~ .views .${prefix}-item-${i}{outline:2px solid var(--text);outline-offset:3px}`;
   }
   return css;
 }

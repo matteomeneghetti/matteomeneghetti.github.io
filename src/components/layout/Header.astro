@@ -1,23 +1,27 @@
 ---
 import Icon from './Icon.astro';
-import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import { SITE } from '../../data/site';
 import { getNotes, getProjects } from '../../lib/content';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 
-const empty = new Set<string>();
-if ((await getProjects()).length === 0) empty.add('/projects');
-if ((await getNotes()).length === 0) empty.add('/notes');
-const nav = SITE.nav.filter((item) => !empty.has(item.href));
+const hasProjects = (await getProjects()).length > 0;
+const hasNotes = (await getNotes()).length > 0;
+
+const nav = [
+  ...(hasProjects ? [{ href: '/projects', label: 'Projects' }] : []),
+  ...(hasNotes ? [{ href: '/notes', label: 'Notes' }] : []),
+  { href: '/cv', label: 'CV' },
+];
 ---
 
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="brand" aria-label={`${SITE.title}, home`}>
-      <Logo />
-      <span class="name">{SITE.title}</span>
+    <a href="/" class="brand">
+      <Icon name="arrow-left" size={15} strokeWidth={1.6} />
+      <span>{SITE.title}</span>
     </a>
     <nav aria-label="Main">
       <ul>
@@ -31,31 +35,10 @@ const nav = SITE.nav.filter((item) => !empty.has(item.href));
           ))
         }
       </ul>
-      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
-        <span class="sun"><Icon name="sun" size={15} /></span>
-        <span class="moon"><Icon name="moon" size={15} /></span>
-      </button>
+      <ThemeToggle />
     </nav>
   </div>
 </header>
-
-<script>
-  const btn = document.querySelector<HTMLButtonElement>('.theme-toggle');
-  const root = document.documentElement;
-  const sync = () => {
-    const isDark = root.dataset.theme === 'dark';
-    btn?.setAttribute('aria-pressed', String(isDark));
-    btn?.setAttribute('title', isDark ? 'Light mode' : 'Dark mode');
-  };
-  sync();
-  btn?.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    localStorage.setItem('theme', next);
-    sync();
-    window.dispatchEvent(new CustomEvent('site:themechange', { detail: next }));
-  });
-</script>
 
 <style>
   .site-header {
@@ -63,69 +46,55 @@ const nav = SITE.nav.filter((item) => !empty.has(item.href));
     background: var(--bg);
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 15;
   }
   .bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    height: 4rem;
+    height: 3.75rem;
   }
   .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: -0.01em;
+  }
+  .brand:hover {
+    color: var(--text);
+  }
+  nav {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    text-decoration: none;
-    font-family: var(--font-display);
-    font-size: 0.96rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    gap: var(--space-4);
   }
-  nav { display: flex; align-items: center; gap: var(--space-4); }
-  ul { display: flex; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
+  ul {
+    display: flex;
+    gap: var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
   nav a {
     display: block;
-    text-decoration: none;
-    font-size: 0.88rem;
+    border-bottom: 0;
+    font-size: 0.875rem;
     color: var(--muted);
-    padding-block: 0.25rem;
-    border-bottom: 1.5px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    padding-block: 0.2rem;
   }
-  nav a:hover { color: var(--text); }
+  nav a:hover {
+    color: var(--text);
+  }
   nav a[aria-current='page'] {
     color: var(--text);
-    font-weight: 600;
-    border-bottom-color: var(--gold);
+    font-weight: 500;
   }
-  .theme-toggle {
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease;
-  }
-  .theme-toggle:hover { border-color: var(--gold); color: var(--text); }
-  :global(:root[data-theme='dark']) .theme-toggle {
-    border-color: rgba(56, 217, 245, 0.32);
-    color: var(--arc);
-  }
-  :global(:root[data-theme='dark']) .theme-toggle:hover {
-    border-color: var(--arc);
-  }
-  .moon { display: none; }
-  :global(:root[data-theme='dark']) .sun { display: none; }
-  :global(:root[data-theme='dark']) .moon { display: block; }
-
-  @media (max-width: 40rem) {
-    .name { display: none; }
-    nav { gap: var(--space-3); }
-    ul { gap: var(--space-3); }
+  @media print {
+    .site-header { display: none !important; }
   }
 </style>

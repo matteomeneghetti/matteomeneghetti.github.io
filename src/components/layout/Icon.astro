@@ -1,50 +1,199 @@
 ---
 /**
  * Single entry point for icons.
- * - UI icons: Lucide (https://lucide.dev), ISC license.
- * - Brand logos: Font Awesome Free Brands (https://fontawesome.com), CC BY 4.0.
- *   Lucide ships no brand logos, and Simple Icons has no LinkedIn mark.
+ * - Social & action outline icons (github, linkedin, cv, mail, copy, check):
+ *   Tabler Icons / Feather geometry (MIT), 1.5px stroke, 24x24 viewBox.
+ * - Stack & general UI icons: Lucide (https://lucide.dev), ISC license.
  */
+import Activity from '@lucide/astro/icons/activity';
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Bot from '@lucide/astro/icons/bot';
+import Cable from '@lucide/astro/icons/cable';
+import CircuitBoard from '@lucide/astro/icons/circuit-board';
+import CodeXml from '@lucide/astro/icons/code-xml';
 import Download from '@lucide/astro/icons/download';
+import EthernetPort from '@lucide/astro/icons/ethernet-port';
 import ExternalLink from '@lucide/astro/icons/external-link';
-import Mail from '@lucide/astro/icons/mail';
+import FlaskConical from '@lucide/astro/icons/flask-conical';
 import MapPin from '@lucide/astro/icons/map-pin';
+import Microchip from '@lucide/astro/icons/microchip';
 import Moon from '@lucide/astro/icons/moon';
+import Network from '@lucide/astro/icons/network';
+import Radio from '@lucide/astro/icons/radio';
 import Rss from '@lucide/astro/icons/rss';
 import Sun from '@lucide/astro/icons/sun';
-import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import Terminal from '@lucide/astro/icons/terminal';
+import User from '@lucide/astro/icons/user';
 
 const ui = {
+  activity: Activity,
+  'arrow-left': ArrowLeft,
   arrow: ArrowRight,
+  bot: Bot,
+  cable: Cable,
+  circuit: CircuitBoard,
+  code: CodeXml,
   download: Download,
+  ethernet: EthernetPort,
   external: ExternalLink,
-  mail: Mail,
+  flask: FlaskConical,
   pin: MapPin,
+  microchip: Microchip,
   moon: Moon,
+  network: Network,
+  radio: Radio,
   rss: Rss,
   sun: Sun,
+  terminal: Terminal,
+  user: User,
 };
-const brands = { github: faGithub, linkedin: faLinkedin };
+
+type OutlineIconName = 'github' | 'linkedin' | 'cv' | 'mail' | 'copy' | 'check';
+
+export type IconName = keyof typeof ui | OutlineIconName;
 
 interface Props {
-  name: keyof typeof ui | keyof typeof brands;
+  name: IconName;
   size?: number;
+  strokeWidth?: number;
   label?: string;
 }
-const { name, size = 18, label } = Astro.props;
+const { name, size = 18, strokeWidth = 1.5, label } = Astro.props;
 
 const role = label ? ('img' as const) : undefined;
 const hidden = label ? undefined : ('true' as const);
 const UiIcon = name in ui ? ui[name as keyof typeof ui] : undefined;
-const brand = name in brands ? brands[name as keyof typeof brands].icon : undefined;
 ---
 
-{UiIcon && <UiIcon size={size} stroke-width={1.75} role={role} aria-label={label} aria-hidden={hidden} />}
+{UiIcon && <UiIcon size={size} stroke-width={strokeWidth} role={role} aria-label={label} aria-hidden={hidden} />}
+
 {
-  brand && (
-    <svg width={size} height={size} viewBox={`0 0 ${brand[0]} ${brand[1]}`} fill="currentColor" role={role} aria-label={label} aria-hidden={hidden}>
-      <path d={String(brand[4])} />
+  name === 'github' && (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width={strokeWidth}
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      role={role}
+      aria-label={label}
+      aria-hidden={hidden}
+    >
+      <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+    </svg>
+  )
+}
+
+{
+  name === 'linkedin' && (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width={strokeWidth}
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      role={role}
+      aria-label={label}
+      aria-hidden={hidden}
+    >
+      <path d="M8 11v5" />
+      <path d="M8 8v.01" />
+      <path d="M12 16v-5" />
+      <path d="M16 16v-3a2 2 0 1 0 -4 0" />
+      <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" />
+    </svg>
+  )
+}
+
+{
+  name === 'cv' && (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width={strokeWidth}
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      role={role}
+      aria-label={label}
+      aria-hidden={hidden}
+    >
+      <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+      <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+      <path d="M9 9l1 0" />
+      <path d="M9 13l6 0" />
+      <path d="M9 17l6 0" />
+    </svg>
+  )
+}
+
+{
+  name === 'mail' && (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width={strokeWidth}
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      role={role}
+      aria-label={label}
+      aria-hidden={hidden}
+    >
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+      <polyline points="22,6 12,13 2,6" />
+    </svg>
+  )
+}
+
+{
+  name === 'copy' && (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width={strokeWidth}
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      role={role}
+      aria-label={label}
+      aria-hidden={hidden}
+    >
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </svg>
+  )
+}
+
+{
+  name === 'check' && (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width={strokeWidth}
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      role={role}
+      aria-label={label}
+      aria-hidden={hidden}
+    >
+      <polyline points="20 6 9 17 4 12" />
     </svg>
   )
 }

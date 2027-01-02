@@ -24,8 +24,13 @@ const links: { href: string; label: string; icon: Known | 'mail' | 'rss' }[] = [
   {
     links.map(({ href, label, icon }) => (
       <li>
-        <a href={href} aria-label={labels ? undefined : label} rel={href.startsWith('http') ? 'me noopener' : undefined}>
-          <Icon name={icon} />
+        <a
+          href={href}
+          aria-label={labels ? undefined : label}
+          target={href.startsWith('http') ? '_blank' : undefined}
+          rel={href.startsWith('http') ? 'me noopener noreferrer' : undefined}
+        >
+          <Icon name={icon} size={18} />
           {labels && <span>{label}</span>}
         </a>
       </li>
@@ -40,16 +45,16 @@ const links: { href: string; label: string; icon: Known | 'mail' | 'rss' }[] = [
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-2);
-    border-radius: var(--radius);
-    color: var(--muted);
-    text-decoration: none;
+    border-radius: var(--radius-sm);
+    border-bottom: 0;
+    color: var(--subtle);
   }
-  a:hover { color: var(--accent); background: var(--code-bg); }
+  a:hover { color: var(--text); background: var(--surface-subtle); }
   .labels a {
     border: 1px solid var(--border);
     padding: var(--space-2) var(--space-3);
     color: var(--text);
-    font-size: 0.95rem;
+    font-size: 0.875rem;
   }
-  .labels a:hover { border-color: var(--accent); }
+  .labels a:hover { border-color: var(--border-hover); background: var(--surface-hover); }
 </style>

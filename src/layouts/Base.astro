@@ -1,24 +1,26 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import { SITE } from '../data/site';
+import ThemeToggle from '../components/layout/ThemeToggle.astro';
+import { HERO, SITE } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
   type?: 'website' | 'article';
-  watermark?: boolean;
+  minimal?: boolean;
 }
 
-const { title, description = SITE.description, type = 'website', watermark = false } = Astro.props;
+const { title, description = SITE.description, type = 'website', minimal = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-email={SITE.email}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,8 +32,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.title} · Notes`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" />
 
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
@@ -44,54 +45,174 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Apply the theme before first paint to avoid a flash. -->
+    <ClientRouter />
+
+    <!-- Apply saved or system theme before first paint to avoid a flash. -->
     <script is:inline>
       (() => {
-        const stored = localStorage.getItem('theme');
-        const theme = stored ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
+        const getTheme = () =>
+          localStorage.getItem('theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const apply = (doc = document) => {
+          const theme = getTheme();
+          doc.documentElement.dataset.theme = theme;
+          const meta = doc.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+        };
+        apply();
+        if (!window.__themeSwapBound) {
+          window.__themeSwapBound = true;
+          document.addEventListener('astro:before-swap', (e) => apply(e.newDocument));
+          document.addEventListener('astro:after-swap', () => apply());
+        }
       })();
     </script>
     <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
-    {
-      watermark && (
-        <svg class="pavilion-watermark" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-          <circle cx="300" cy="300" r="282" stroke="var(--gold)" stroke-width="1" />
-          <circle cx="300" cy="300" r="218" stroke="var(--text)" stroke-width="0.75" stroke-dasharray="6 12" />
-          <circle cx="300" cy="300" r="148" stroke="var(--arc)" stroke-width="1" />
-          <line x1="20" y1="300" x2="580" y2="300" stroke="var(--text)" stroke-width="0.5" />
-          <line x1="300" y1="20" x2="300" y2="580" stroke="var(--text)" stroke-width="0.5" />
-        </svg>
-      )
-    }
-    <Header />
+    {minimal ? <ThemeToggle floating /> : <Header />}
     <main id="content">
       <slot />
     </main>
     <Footer />
+
+    <div class="copy-feedback" role="status" aria-live="polite" data-copy-toast>
+      {HERO.copiedToast}
+    </div>
+
+    <script>
+      import { navigate } from 'astro:transitions/client';
+
+      declare global {
+        interface Window {
+          __siteActionsBound?: boolean;
+          __copyToastTimer?: number;
+          __toggleSiteTheme?: () => void;
+          __copySiteEmail?: (trigger?: HTMLElement | null) => Promise<void>;
+        }
+      }
+
+      const syncThemeButtons = () => {
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+        if (meta) meta.content = isDark ? '#0c0c0c' : '#ffffff';
+        document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(isDark));
+          btn.setAttribute('title', isDark ? 'Switch to light mode (d)' : 'Switch to dark mode (d)');
+        });
+      };
+
+      const toggleSiteTheme = () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.classList.add('theme-switching');
+        root.dataset.theme = next;
+        localStorage.setItem('theme', next);
+        syncThemeButtons();
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => root.classList.remove('theme-switching'));
+        });
+      };
+
+      const copySiteEmail = async (trigger?: HTMLElement | null) => {
+        const email = trigger?.dataset.copyEmail || document.documentElement.dataset.email;
+        if (!email) return;
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch {
+          const textarea = document.createElement('textarea');
+          textarea.value = email;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          textarea.remove();
+        }
+
+        const copyBtn = trigger ?? document.querySelector<HTMLElement>('[data-copy-email]');
+        const toastEl = document.querySelector<HTMLElement>('[data-copy-toast]');
+        copyBtn?.classList.add('copied');
+        toastEl?.classList.add('show');
+        window.clearTimeout(window.__copyToastTimer);
+        window.__copyToastTimer = window.setTimeout(() => {
+          copyBtn?.classList.remove('copied');
+          toastEl?.classList.remove('show');
+        }, 2200);
+      };
+
+      window.__toggleSiteTheme = toggleSiteTheme;
+      window.__copySiteEmail = copySiteEmail;
+
+      const bindPageButtons = () => {
+        syncThemeButtons();
+        document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+          btn.onclick = toggleSiteTheme;
+        });
+        document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+          btn.onclick = () => copySiteEmail(btn);
+        });
+      };
+
+      if (!window.__siteActionsBound) {
+        window.__siteActionsBound = true;
+        document.addEventListener('astro:page-load', bindPageButtons);
+        document.addEventListener('keydown', (e) => {
+          if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+          const target = e.target as HTMLElement | null;
+          if (
+            target &&
+            (target.tagName === 'INPUT' ||
+              target.tagName === 'TEXTAREA' ||
+              target.tagName === 'SELECT' ||
+              target.isContentEditable)
+          ) {
+            return;
+          }
+
+          const key = e.key.toLowerCase();
+          if (key === 'd') {
+            e.preventDefault();
+            window.__toggleSiteTheme?.();
+          } else if (key === 'c') {
+            e.preventDefault();
+            window.__copySiteEmail?.();
+          } else if (key === 'v') {
+            e.preventDefault();
+            const onCv = window.location.pathname.replace(/\/$/, '') === '/cv';
+            navigate(onCv ? '/' : '/cv');
+          }
+        });
+      }
+
+      bindPageButtons();
+    </script>
   </body>
 </html>
 
 <style>
-  .pavilion-watermark {
-    position: absolute;
-    top: -6.5rem;
-    right: -6rem;
-    width: 39rem;
-    height: 39rem;
-    opacity: 0.06;
+  .copy-feedback {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 84px);
+    opacity: 0;
     pointer-events: none;
-    z-index: 0;
-    transition: opacity 0.5s ease, filter 0.5s ease;
+    z-index: 30;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: var(--toast-bg);
+    color: var(--toast-ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    transition: transform 280ms var(--anim-easing), opacity 220ms ease;
   }
-  :global(:root[data-theme='dark']) .pavilion-watermark {
-    opacity: 0.10;
-    filter: drop-shadow(0 0 10px rgba(56, 217, 245, 0.16));
+  .copy-feedback.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
   }
   @media print {
-    .pavilion-watermark { display: none; }
+    .copy-feedback { display: none !important; }
   }
 </style>

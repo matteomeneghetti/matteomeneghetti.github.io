@@ -35,19 +35,19 @@ const { role: r, class: className } = Astro.props;
   .role-details { break-inside: avoid; }
   .where {
     margin: 0 0 var(--space-1);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
+    letter-spacing: 0.08em;
+    color: var(--subtle);
   }
-  .where a { text-decoration: none; }
-  h3 { margin: 0; font-size: 1.3rem; }
-  .when { margin: var(--space-1) 0 0; font-size: 0.8rem; }
-  .live { color: var(--accent); }
-  .summary { margin: var(--space-4) 0 0; }
-  ul { margin: var(--space-3) 0 0; padding-left: 1.1rem; }
+  .where a { border-bottom: 0; }
+  h3 { margin: 0; font-size: 1.2rem; }
+  .when { margin: var(--space-1) 0 0; font-size: 0.78rem; }
+  .live { color: var(--text); font-weight: 500; }
+  .summary { margin: var(--space-4) 0 0; color: var(--text); }
+  ul { margin: var(--space-3) 0 0; padding-left: 1.1rem; color: var(--muted); }
   li { margin-top: var(--space-2); }
-  li::marker { color: var(--gold); }
+  li::marker { color: var(--subtle); }
 
   @media print {
     .where { font-size: 8pt; }

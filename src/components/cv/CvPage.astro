@@ -40,7 +40,7 @@ const focus = rest.join(' · ');
           }
           <li class="print-only"><Icon name="external" size={15} /><a href={basics.url}>{site}</a></li>
         </ul>
-        <button type="button" class="print-btn btn-chamfer" onclick="window.print()">
+        <button type="button" class="print-btn btn btn-primary" onclick="window.print()">
           <Icon name="download" size={15} /> Save as PDF
         </button>
       </div>
@@ -148,24 +148,25 @@ const focus = rest.join(' · ');
   .contact { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); font-size: 0.82rem; }
   .contact li { display: flex; align-items: center; gap: var(--space-2); }
   .contact :global(svg) { color: var(--muted); flex: none; }
-  .contact a { text-decoration: none; }
-  .contact a:hover { text-decoration: underline; }
+  .contact a { border-bottom: 0; color: var(--muted); }
+  .contact a:hover { color: var(--text); text-decoration: underline; }
   .print-only { display: none !important; }
   .print-btn {
-    font-size: 0.84rem;
-    padding: 0.55rem 1.15rem;
+    height: 38px;
+    padding: 0 16px;
+    font-size: 0.8125rem;
   }
 
-  .summary { margin: 0; font-size: 1.05rem; max-width: var(--measure); }
+  .summary { margin: 0; font-size: 0.95rem; max-width: var(--measure); color: var(--muted); }
 
   .skills { display: grid; gap: var(--space-3); margin: 0; }
   .skills div { display: grid; grid-template-columns: 14rem 1fr; gap: var(--space-4); }
-  dt { font-weight: 600; }
+  dt { font-weight: 500; color: var(--text); }
   dd { margin: 0; color: var(--muted); }
 
   .pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
   .pubs li { display: grid; gap: 0.1rem; break-inside: avoid; }
-  .pub-title { font-weight: 600; }
+  .pub-title { font-weight: 500; color: var(--text); }
   .pubs .mono { font-size: 0.78rem; }
 
   @media (max-width: 40rem) {
@@ -175,7 +176,7 @@ const focus = rest.join(' · ');
   @media print {
     @page { size: A4; margin: 14mm 14mm 12mm; }
     :global(:root) {
-      --bg: #fff; --surface: #fff; --text: #111; --muted: #444; --border: #ddd; --accent: #b91c1c;
+      --bg: #fff; --surface: #fff; --text: #111; --muted: #444; --subtle: #666; --border: #ddd;
       color-scheme: light;
     }
     :global(.site-header), :global(.site-footer), :global(.skip-link), .print-btn { display: none !important; }

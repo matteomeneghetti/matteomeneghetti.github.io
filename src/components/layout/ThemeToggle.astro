@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  floating?: boolean;
+}
+const { floating = false } = Astro.props;
+---
+
+<button
+  class:list={['theme-toggle', { floating }]}
+  type="button"
+  aria-label="Toggle dark mode"
+  data-theme-toggle
+>
+  <span class="sun" aria-hidden="true"><Icon name="sun" size={16} strokeWidth={1.6} /></span>
+  <span class="moon" aria-hidden="true"><Icon name="moon" size={16} strokeWidth={1.6} /></span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--subtle);
+    cursor: pointer;
+    transition: background-color 0.2s var(--hover-easing),
+      border-color 0.2s var(--hover-easing),
+      color 0.2s var(--hover-easing);
+  }
+  .theme-toggle:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-hover);
+    color: var(--text);
+  }
+  .theme-toggle.floating {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+  }
+  .sun { display: none; }
+  .moon { display: inline-flex; }
+  :global(:root[data-theme='dark']) .sun { display: inline-flex; }
+  :global(:root[data-theme='dark']) .moon { display: none; }
+
+  @media (max-width: 809px) {
+    .theme-toggle.floating {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+    }
+  }
+  @media print {
+    .theme-toggle { display: none !important; }
+  }
+</style>

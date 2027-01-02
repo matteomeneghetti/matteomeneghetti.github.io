@@ -1,5 +1,4 @@
 import resume from '../../resume.json';
-import { CHAPTER_META } from '../data/site';
 
 export { resume };
 
@@ -38,50 +37,4 @@ export function readingTime(text: string): string {
 
 export function slugify(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-}
-
-export interface CompanyChapter {
-  id: string;
-  name: string;
-  ongoing: boolean;
-  startDate: string;
-  endDate: string;
-  range: string;
-  duration: string;
-  roles: typeof resume.work;
-  stack: string;
-  demo?: 'piccolo' | 'exor' | 'forcecast';
-}
-
-/** Group `resume.json` work entries by company (newest first) for the unified Experience timeline. */
-export function getCompanyChapters(): CompanyChapter[] {
-  const chapters: CompanyChapter[] = [];
-  for (const entry of resume.work) {
-    const existing = chapters.find((c) => c.name === entry.name);
-    if (existing) {
-      existing.roles.push(entry);
-      if (entry.startDate < existing.startDate) existing.startDate = entry.startDate;
-      if (!entry.endDate) existing.ongoing = true;
-      else if (!existing.ongoing && entry.endDate > existing.endDate) existing.endDate = entry.endDate;
-    } else {
-      const meta = CHAPTER_META[entry.name];
-      chapters.push({
-        id: meta?.id ?? `chapter-${chapters.length + 1}`,
-        name: entry.name,
-        ongoing: !entry.endDate,
-        startDate: entry.startDate,
-        endDate: entry.endDate,
-        range: '',
-        duration: '',
-        roles: [entry],
-        stack: meta?.stack ?? '',
-        demo: meta?.demo,
-      });
-    }
-  }
-  for (const ch of chapters) {
-    ch.range = formatRange(ch.startDate, ch.ongoing ? undefined : ch.endDate);
-    ch.duration = formatDuration(ch.startDate, ch.ongoing ? undefined : ch.endDate);
-  }
-  return chapters;
 }
